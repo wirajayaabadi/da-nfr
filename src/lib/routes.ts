@@ -6,6 +6,7 @@ export const DASHBOARD_PAGES = [
   { href: "/ringkasan", label: "Ringkasan eksekutif" },
   { href: "/pasokan", label: "Pasokan & okupansi" },
   { href: "/segmen", label: "Segmen tenant" },
+  { href: "/mitra", label: "Mitra bisnis" },
   { href: "/harga", label: "Harga sewa" },
   { href: "/lokasi", label: "Lokasi & fasilitas" },
   { href: "/data", label: "Data SPBU & lahan" },
@@ -13,6 +14,8 @@ export const DASHBOARD_PAGES = [
   { href: "/rekomendasi", label: "Rekomendasi inovasi" },
   { href: "/kajian", label: "Kajian alternatif" },
   { href: "/ekonomi", label: "Dampak ekonomi" },
+  { href: "/simulasi", label: "Simulasi SPBU 3D" },
+  { href: "/presentasi", label: "Presentasi deck" },
   { href: "/metodologi", label: "Metodologi & data" },
 ] as const;
 

@@ -3,6 +3,8 @@ import raw from "@/data/analytics.json";
 export type Overview = {
   spbu: number; spbu_dengan_lahan: number; spbu_dengan_lahan_kosong: number;
   lahan: number; lahan_tersewa: number; lahan_tersedia: number; okupansi_pct: number;
+  /** Baris lahan yang muncul dua kali di sumber dan dibuang sebelum dihitung. */
+  lahan_ganda_dibuang: number;
   kota: number; provinsi: number; harga_tahunan_median: number; harga_per_m2_median: number;
   lahan_dengan_harga: number; lahan_tanpa_harga_valid: number;
   pendapatan_idle_diketahui: number; pendapatan_idle_estimasi: number; lahan_tersedia_tanpa_harga: number;

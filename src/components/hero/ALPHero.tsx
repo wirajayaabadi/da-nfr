@@ -180,6 +180,7 @@ export default function ALPHero() {
                   <ArrowDown />
                 </a>
               </div>
+              <MateriCtas {...sc(0, 'rise', 0.58)} />
             </div>
 
             <div className="alp-scroll-hint alp-wide-only" aria-hidden="true">
@@ -231,6 +232,7 @@ export default function ALPHero() {
                       </a>
                     </div>
                   )}
+                  {scene === chapters.length && <MateriCtas {...sc(scene, 'rise', 0.52)} />}
                 </div>
               </div>
             );
@@ -252,6 +254,36 @@ export default function ALPHero() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Baris tombol kedua: materi presentasi (deck dan simulasi 3D). */
+function MateriCtas(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div {...props} className="alp-cover-cta alp-cover-cta--materi">
+      {site.hero.materi.map((m) => (
+        <Link key={m.href} href={m.href} className="alp-btn alp-btn--ghost pointer-events-auto">
+          {m.icon === 'deck' ? <DeckIcon /> : <CubeIcon />}
+          {m.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function DeckIcon() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 3.5h15M3.5 3.5v9h13v-9M10 12.5v2.5m-3.5 2.5L10 15l3.5 2.5" />
+    </svg>
+  );
+}
+
+function CubeIcon() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="m10 2.5 6.5 3.75v7.5L10 17.5l-6.5-3.75v-7.5L10 2.5Zm0 7.5 6.5-3.75M10 10v7.5M10 10 3.5 6.25" />
+    </svg>
   );
 }
 

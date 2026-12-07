@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-11-25",
+ "dibuat": "2026-11-28",
  "sumber": {
   "brightspace": "brightspace.pertamina.com (scrape 2026-11-14)",
   "survei": "Survei perilaku konsumen SPBU (Google Form, November 2026) (n = 59)",
@@ -16,7 +16,7 @@
   {
    "id": "A1",
    "pertanyaan": "Apakah lahan kosong cukup banyak, bernilai, dan terkonsentrasi sehingga program pengisian terfokus bisa mengembalikan sewa yang hilang tanpa capex?",
-   "ringkasan": "Stok lahan kosong besar (5.917 lahan, 17,4% dari total) dan nilainya terukur: Rp 113,2 M/th sudah bertarif, Rp 143,4 M/th bila yang tanpa tarif dihargai median. Lahan kosong terkonsentrasi: 674 SPBU punya ≥ 3 lahan kosong, jadi program bisa menyasar daftar SPBU, bukan seluruh jaringan. Master lahan menunjukkan sebagian lahan 'Tersewa' sebenarnya kontraknya sudah lewat, sehingga stok yang bisa dipasarkan lebih besar dari yang tampak di marketplace. Risiko utamanya bukan pasokan, tetapi permintaan tenant di luar Jawa dan lahan termahal yang sulit terisi.",
+   "ringkasan": "Stok lahan kosong besar (5.916 lahan, 17,4% dari total) dan nilainya terukur: Rp 113,2 M/th sudah bertarif, Rp 143,4 M/th bila yang tanpa tarif dihargai median. Lahan kosong terkonsentrasi: 673 SPBU punya ≥ 3 lahan kosong, jadi program bisa menyasar daftar SPBU, bukan seluruh jaringan. Master lahan menunjukkan sebagian lahan 'Tersewa' sebenarnya kontraknya sudah lewat, sehingga stok yang bisa dipasarkan lebih besar dari yang tampak di marketplace. Risiko utamanya bukan pasokan, tetapi permintaan tenant di luar Jawa dan lahan termahal yang sulit terisi.",
    "verdict": {
     "permintaan": {
      "nilai": "sedang",
@@ -24,11 +24,11 @@
     },
     "pasokan": {
      "nilai": "kuat",
-     "alasan": "5.917 lahan kosong di 2.900 SPBU; 3.902 di antaranya sudah bertarif sehingga langsung bisa dipasarkan."
+     "alasan": "5.916 lahan kosong di 2.900 SPBU; 3.901 di antaranya sudah bertarif sehingga langsung bisa dipasarkan."
     },
     "ekonomi": {
      "nilai": "kuat",
-     "alasan": "Skenario dasar Rp 57,4 M/th dengan capex Pertamina Rp 5,7 M; payback 0.3 th karena asetnya sudah ada."
+     "alasan": "Skenario dasar Rp 57,3 M/th dengan capex Pertamina Rp 5,7 M; payback 0.3 th karena asetnya sudah ada."
     },
     "kesiapan": {
      "nilai": "kuat",
@@ -39,8 +39,8 @@
     {
      "sumber": "brightspace",
      "label": "Lahan kosong",
-     "nilai": "5.917 dari 33.990 lahan (17,4%)",
-     "catatan": "di 2.900 SPBU; 674 SPBU punya ≥ 3 lahan kosong"
+     "nilai": "5.916 dari 33.986 lahan (17,4%)",
+     "catatan": "di 2.900 SPBU; 673 SPBU punya ≥ 3 lahan kosong"
     },
     {
      "sumber": "brightspace",
@@ -105,7 +105,7 @@
       },
       {
        "label": "Banten",
-       "value": 9952267128.0
+       "value": 9914267128.0
       },
       {
        "label": "Jawa Timur",
@@ -145,7 +145,7 @@
       },
       {
        "label": "10–49 m²",
-       "value": 1552
+       "value": 1551
       },
       {
        "label": "50–199 m²",
@@ -218,7 +218,7 @@
      "tingkat": "segera",
      "label": "Jalankan segera"
     },
-    "inti": "Kita membentuk tim sprint 12 bulan untuk mengisi lahan kosong yang sudah bertarif, mulai dari 674 SPBU yang punya ≥ 3 lahan kosong di kota besar. Sebelum kampanye, status lahan dibersihkan dulu agar yang dipasarkan benar-benar kosong. Setiap lahan lalu dipasarkan bersama rekomendasi pasarnya (usaha yang cocok, tarif wajar, kandidat tenant) dan dicocokkan proaktif ke tenant eksisting, UMKM binaan, dan broker lokal lewat business matching; paket sewa perkenalan menutup transaksinya. Dengan begitu Pertamina tidak hanya menjadi pemilik lahan, tetapi juga commercial matchmaker bagi dealer, brand, dan UMKM.",
+    "inti": "Kita membentuk tim sprint 12 bulan untuk mengisi lahan kosong yang sudah bertarif, mulai dari 673 SPBU yang punya ≥ 3 lahan kosong di kota besar. Sebelum kampanye, status lahan dibersihkan dulu agar yang dipasarkan benar-benar kosong. Setiap lahan lalu dipasarkan bersama rekomendasi pasarnya (usaha yang cocok, tarif wajar, kandidat tenant) dan dicocokkan proaktif ke tenant eksisting, UMKM binaan, dan broker lokal lewat business matching; paket sewa perkenalan menutup transaksinya. Dengan begitu Pertamina tidak hanya menjadi pemilik lahan, tetapi juga commercial matchmaker bagi dealer, brand, dan UMKM.",
     "cara_kerja": [
      "Pertamina tidak membangun apa pun: lahan yang sudah ada disewakan pada tarif listing atau tarif acuan (A2).",
      "Biaya program hanya insentif pengisian ± Rp 2 jt per lahan terisi, tim program, dan kampanye (capex dasar Rp 5,7 M).",
@@ -356,13 +356,13 @@
     "aset": [
      {
       "item": "Lahan kosong dengan ≥ 10 pembanding tersewa sejenis (kota × ukuran × posisi)",
-      "nilai": "4.484 dari 5.917",
+      "nilai": "4.483 dari 5.916",
       "status": "ada",
       "guna": "Dasar rekomendasi lookalike"
      },
      {
       "item": "Lahan kosong dengan ≥ 3 pembanding",
-      "nilai": "5.314",
+      "nilai": "5.313",
       "status": "ada",
       "guna": "Cakupan minimum; sisanya pakai pembanding tingkat provinsi"
      },
@@ -392,7 +392,7 @@
      },
      {
       "item": "Lahan kosong dengan koordinat SPBU",
-      "nilai": "5.917",
+      "nilai": "5.916",
       "status": "ada",
       "guna": "Kunci untuk menempelkan data lokasi eksternal"
      },
@@ -404,7 +404,7 @@
      },
      {
       "item": "Lahan kosong dengan daya listrik tercantum",
-      "nilai": "4.089 (69,1%)",
+      "nilai": "4.088 (69,1%)",
       "status": "sebagian",
       "guna": "Filter kelayakan untuk F&B, EV, perawatan"
      },
@@ -714,7 +714,7 @@
        "pihak": "Pertamina",
        "judul": "Aktif mencari tenant, bukan hanya menunggu pihak ketiga",
        "isi": "Hari ini lahan menunggu inquiry di marketplace atau dibawa broker. Dengan platform, tim NFR memegang daftar calon tenant per lahan dan daftar lahan per tenant, lalu menawarkan lebih dulu.",
-       "angka": "5.917 lahan kosong siap ditawarkan ke 3.835 tenant aktif di master sebagai kandidat pertama.",
+       "angka": "5.916 lahan kosong siap ditawarkan ke 3.835 tenant aktif di master sebagai kandidat pertama.",
        "syarat": null
       },
       {
@@ -735,7 +735,7 @@
        "pihak": "Pertamina",
        "judul": "Pendapatan sewa, ditambah management fee atau brokerage fee",
        "isi": "Sewa tetap menjadi pendapatan utama dari lahan yang terisi. Di atasnya, Pertamina bisa memungut management fee atau brokerage fee atas transaksi yang dijodohkan, misalnya untuk lahan di SPBU dealer.",
-       "angka": "Sewa skenario dasar Rp 57,4 M/th dari 2.367 lahan terisi. Kepekaan: tiap 1% fee atas nilai sewa yang dijodohkan ≈ Rp 573,7 jt/th.",
+       "angka": "Sewa skenario dasar Rp 57,3 M/th dari 2.366 lahan terisi. Kepekaan: tiap 1% fee atas nilai sewa yang dijodohkan ≈ Rp 573,4 jt/th.",
        "syarat": "Hanya jika model komersial dan kewenangan Pertamina memungkinkan; tarif fee dan lahan yang berhak dikenai fee belum ditetapkan, jadi fee tidak dimasukkan ke target."
       }
      ],
@@ -769,12 +769,12 @@
     "alasan": [
      {
       "judul": "Besar dan terukur",
-      "angka": "5.917 lahan",
-      "isi": "17,4% dari 33.990 lahan kosong, di 2.900 SPBU. Tarif acuannya Rp 143,4 M per tahun, termasuk perkiraan untuk lahan tanpa tarif."
+      "angka": "5.916 lahan",
+      "isi": "17,4% dari 33.986 lahan kosong, di 2.900 SPBU. Tarif acuannya Rp 143,4 M per tahun, termasuk perkiraan untuk lahan tanpa tarif."
      },
      {
       "judul": "Terkonsentrasi",
-      "angka": "674 SPBU",
+      "angka": "673 SPBU",
       "isi": "SPBU itu memuat 51% lahan kosong, jadi pekerjaannya bisa dimulai dari satu daftar SPBU, bukan seluruh jaringan."
      },
      {
@@ -791,7 +791,7 @@
     "banding": [
      {
       "isu": "Lahan kosong",
-      "angka": "5.917 lahan; tarif acuan Rp 143,4 M per tahun",
+      "angka": "5.916 lahan; tarif acuan Rp 143,4 M per tahun",
       "sifat": "Belum punya proses yang berjalan, dan bisa diuji dengan data yang ada.",
       "keputusan": "Dikerjakan"
      },
@@ -847,12 +847,12 @@
      },
      {
       "dugaan": "SPBU tertentu",
-      "bukti": "674 SPBU dengan 3 lahan kosong atau lebih memuat 51% lahan kosong. 50% SPBU berlahan tidak punya lahan kosong sama sekali.",
+      "bukti": "673 SPBU dengan 3 lahan kosong atau lebih memuat 51% lahan kosong. 50% SPBU berlahan tidak punya lahan kosong sama sekali.",
       "terbukti": "ya"
      },
      {
       "dugaan": "Data salah",
-      "bukti": "746 lahan (13%) kosong di Brightspace tetapi tercatat tersewa di master lahan. Sebagian karena satu kode lahan dipakai beberapa lahan.",
+      "bukti": "745 lahan (13%) kosong di Brightspace tetapi tercatat tersewa di master lahan. Sebagian karena satu kode lahan dipakai beberapa lahan.",
       "terbukti": "ya"
      },
      {
@@ -866,7 +866,7 @@
       "label": "≤ 10 m²",
       "value": 15.4,
       "kosong": 3409,
-      "total": 22117
+      "total": 22114
      },
      {
       "label": "10–37 m²",
@@ -877,8 +877,8 @@
      {
       "label": "37–74 m²",
       "value": 24.7,
-      "kosong": 408,
-      "total": 1649
+      "kosong": 407,
+      "total": 1648
      },
      {
       "label": "74–150 m²",
@@ -901,12 +901,12 @@
     ],
     "rata_rata": 17.4,
     "penanda": {
-     "total": 5917,
+     "total": 5916,
      "rows": [
       {
        "label": "SPBU menumpuk lahan kosong",
-       "value": 3005,
-       "pct": 50.8,
+       "value": 3002,
+       "pct": 50.7,
        "tersewa_pct": null
       },
       {
@@ -917,13 +917,13 @@
       },
       {
        "label": "Tarif di atas lahan sekelas",
-       "value": 1427,
+       "value": 1426,
        "pct": 24.1,
        "tersewa_pct": 23.0
       },
       {
        "label": "Tercatat tersewa di master lahan",
-       "value": 746,
+       "value": 745,
        "pct": 12.6,
        "tersewa_pct": null
       },
@@ -1477,7 +1477,7 @@
        "tindakan": "Mencocokkan per kelas ukuran: tenant hanya melihat lahan yang masuk rentang kebutuhannya, dan pengelola melihat jenis usaha yang biasa menyewa ukuran itu."
       },
       {
-       "penyebab": "674 SPBU menumpuk lahan kosong",
+       "penyebab": "673 SPBU menumpuk lahan kosong",
        "tindakan": "Memberi daftar kerja: SPBU itu memuat 51% lahan kosong, diurutkan dari yang terbanyak."
       },
       {
@@ -1485,11 +1485,11 @@
        "tindakan": "Menandai lahan yang datanya belum lengkap dan menampilkan tarif lahan tersewa sekelas sebagai acuan bagi pengelola."
       },
       {
-       "penyebab": "1.427 lahan bertarif di atas lahan sekelas",
+       "penyebab": "1.426 lahan bertarif di atas lahan sekelas",
        "tindakan": "Menunjukkan selisihnya kepada pengelola. Keputusan tarif tetap di tangan pengelola. Lahan tersewa pun banyak yang tarifnya setinggi itu, jadi ini bahan cek, bukan penyebab."
       },
       {
-       "penyebab": "746 lahan berstatus beda di dua sumber",
+       "penyebab": "745 lahan berstatus beda di dua sumber",
        "tindakan": "Menahan lahan itu dari penawaran sampai statusnya dipastikan, supaya tenant tidak ditawari lahan yang sudah terisi."
       },
       {
@@ -1521,7 +1521,7 @@
   {
    "id": "A2",
    "pertanyaan": "Apakah dispersi tarif cukup lebar dan siklus kontrak cukup pendek sehingga tarif acuan bisa menaikkan rent roll tanpa menunggu bertahun-tahun?",
-   "ringkasan": "Dua syarat terpenuhi. Dispersi tarif sangat lebar: P25 Rp 8,0 jt vs P75 Rp 25,2 jt (3.1×), dan 11.889 lahan tidak punya tarif valid sama sekali. Master lahan menunjukkan kontrak hampir semuanya 1 tahun (median 1,0 th; 69,1% kontrak aktif berakhir dalam 12 bulan), sehingga tarif acuan bisa diterapkan pada hampir seluruh portofolio dalam satu siklus, jauh lebih cepat dari asumsi 30–70% dalam 3 tahun di model ekonomi. Rent roll berbasis kontrak aktual (Rp 491,0 M/th) juga lebih tinggi dari listing (Rp 454,9 M/th), jadi basis kenaikannya lebih besar.",
+   "ringkasan": "Dua syarat terpenuhi. Dispersi tarif sangat lebar: P25 Rp 8,0 jt vs P75 Rp 25,1 jt (3.1×), dan 11.888 lahan tidak punya tarif valid sama sekali. Master lahan menunjukkan kontrak hampir semuanya 1 tahun (median 1,0 th; 69,1% kontrak aktif berakhir dalam 12 bulan), sehingga tarif acuan bisa diterapkan pada hampir seluruh portofolio dalam satu siklus, jauh lebih cepat dari asumsi 30–70% dalam 3 tahun di model ekonomi. Rent roll berbasis kontrak aktual (Rp 491,0 M/th) juga lebih tinggi dari listing (Rp 454,9 M/th), jadi basis kenaikannya lebih besar.",
    "verdict": {
     "permintaan": {
      "nilai": "sedang",
@@ -1529,7 +1529,7 @@
     },
     "pasokan": {
      "nilai": "kuat",
-     "alasan": "18.199 lahan tersewa bertarif valid; 11.889 lahan tanpa tarif adalah target standardisasi pertama."
+     "alasan": "18.197 lahan tersewa bertarif valid; 11.888 lahan tanpa tarif adalah target standardisasi pertama."
     },
     "ekonomi": {
      "nilai": "kuat",
@@ -1544,19 +1544,19 @@
     {
      "sumber": "brightspace",
      "label": "Sebaran tarif tahunan",
-     "nilai": "P10 Rp 3,6 jt · P25 Rp 8,0 jt · median Rp 15,0 jt · P75 Rp 25,2 jt · P90 Rp 45,0 jt",
+     "nilai": "P10 Rp 3,6 jt · P25 Rp 8,0 jt · median Rp 15,0 jt · P75 Rp 25,1 jt · P90 Rp 45,0 jt",
      "catatan": "rasio P75/P25 3.1×; 225 outlier salah input dikeluarkan"
     },
     {
      "sumber": "brightspace",
      "label": "Lahan tanpa tarif valid",
-     "nilai": "11.889 (35,0%)",
+     "nilai": "11.888 (35,0%)",
      "catatan": "termasuk 9.250 lahan tersewa yang tarifnya tidak tercatat di marketplace"
     },
     {
      "sumber": "brightspace",
      "label": "Periode tarif",
-     "nilai": "Tahun: 31.300 · Bulan: 2.690",
+     "nilai": "Tahun: 31.296 · Bulan: 2.690",
      "catatan": "tarif bulanan dikalikan 12; validasi lihat master"
     },
     {
@@ -1642,7 +1642,7 @@
       },
       {
        "label": "1–2,5",
-       "value": 1093
+       "value": 1092
       },
       {
        "label": "2,5–5",
@@ -1658,11 +1658,11 @@
       },
       {
        "label": "15–25",
-       "value": 4930
+       "value": 4929
       },
       {
        "label": "25–50",
-       "value": 4297
+       "value": 4296
       },
       {
        "label": "50–100",
@@ -1737,7 +1737,7 @@
      "Tarif acuan = median tarif per m² untuk lahan serupa, dengan batas bawah dan atas.",
      "Master lahan menjadi satu-satunya sumber tarif, lalu menyuplai marketplace (bukan sebaliknya).",
      "Kontrak di bawah acuan dinaikkan bertahap (usulan maks. +15% per perpanjangan) untuk menekan churn; kontrak di atas acuan dipertahankan.",
-     "11.889 lahan tanpa tarif valid diberi tarif acuan sebelum dipasarkan. Tidak ada capex fisik; biaya hanya model dan alat (Rp 2,0 M)."
+     "11.888 lahan tanpa tarif valid diberi tarif acuan sebelum dipasarkan. Tidak ada capex fisik; biaya hanya model dan alat (Rp 2,0 M)."
     ],
     "tahapan": [
      {
@@ -3469,7 +3469,7 @@
   {
    "id": "A10",
    "pertanyaan": "Seberapa besar pendapatan sewa yang terancam oleh penutupan ATM, dan apakah kiosk digital bisa menggantikan bank sebagai penyewa ruang yang sama?",
-   "ringkasan": "Perbankan & ATM adalah segmen penyewa terbesar ketiga (5.784 lahan, 20,6% dari tersewa) dengan tarif median Rp 20,0 jt, dan terkonsentrasi di beberapa bank besar. Master lahan: 6.478 lahan disewa bank dan 4.721 kontrak bank berakhir dalam 12 bulan, jadi risiko churn datang cepat. Secara nasional jumlah ATM turun 1.399 unit dalam setahun (89.774 unit per Q3 2025) dan OJK memperkirakan tren berlanjut, meski BCA masih menambah. Di sisi konsumen, ATM/pembayaran masih layanan kedua paling dikenal (50,8%) tetapi pembayaran digital hanya diinginkan 13,6%. A10 adalah pendapatan yang diselamatkan (Rp 19,7 M/th dasar), bukan baru; prioritasnya adalah peta jatuh tempo kontrak bank dan negosiasi ulang format (ATM + kiosk + layanan agen) sebelum bank menutup titik.",
+   "ringkasan": "Perbankan & ATM adalah segmen penyewa terbesar ketiga (5.783 lahan, 20,6% dari tersewa) dengan tarif median Rp 20,0 jt, dan terkonsentrasi di beberapa bank besar. Master lahan: 6.478 lahan disewa bank dan 4.721 kontrak bank berakhir dalam 12 bulan, jadi risiko churn datang cepat. Secara nasional jumlah ATM turun 1.399 unit dalam setahun (89.774 unit per Q3 2025) dan OJK memperkirakan tren berlanjut, meski BCA masih menambah. Di sisi konsumen, ATM/pembayaran masih layanan kedua paling dikenal (50,8%) tetapi pembayaran digital hanya diinginkan 13,6%. A10 adalah pendapatan yang diselamatkan (Rp 19,7 M/th dasar), bukan baru; prioritasnya adalah peta jatuh tempo kontrak bank dan negosiasi ulang format (ATM + kiosk + layanan agen) sebelum bank menutup titik.",
    "verdict": {
     "permintaan": {
      "nilai": "sedang",
@@ -3477,7 +3477,7 @@
     },
     "pasokan": {
      "nilai": "kuat",
-     "alasan": "5.784 lahan bank; ruang ATM berstandar (listrik, keamanan) mudah dialihfungsikan."
+     "alasan": "5.783 lahan bank; ruang ATM berstandar (listrik, keamanan) mudah dialihfungsikan."
     },
     "ekonomi": {
      "nilai": "sedang",
@@ -3492,7 +3492,7 @@
     {
      "sumber": "brightspace",
      "label": "Segmen Perbankan & ATM",
-     "nilai": "5.784 lahan (20,6% dari tersewa); tarif median Rp 20,0 jt; luas median 4 m²",
+     "nilai": "5.783 lahan (20,6% dari tersewa); tarif median Rp 20,0 jt; luas median 4 m²",
      "catatan": "pendapatan tahunan tercatat Rp 128,4 M"
     },
     {

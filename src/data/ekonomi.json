@@ -14,9 +14,9 @@
   ]
  },
  "basis": {
-  "rent_roll_tersewa": 454927997399,
-  "lahan_tersewa_tarif_valid": 18199,
-  "pendapatan_idle": 143414677374,
+  "rent_roll_tersewa": 454911997399,
+  "lahan_tersewa_tarif_valid": 18197,
+  "pendapatan_idle": 143376677374,
   "nfr_share_spbu_pct": 6,
   "tarif_median": 15000000.0,
   "sewa_kecil": 13275000.0,
@@ -111,10 +111,10 @@
    "impact": 7.7,
    "effort": 2.1,
    "unit": "lahan kosong terisi",
-   "pool": 5917,
+   "pool": 5916,
    "model": "Pertamina menyewakan lahan yang sudah ada; biaya = insentif/komisi pengisian per lahan + tim program.",
    "asumsi": [
-    "Potensi sewa idle Rp 143.4 M/th dari 5,917 lahan kosong (tarif terpublikasi + median untuk yang tanpa tarif)",
+    "Potensi sewa idle Rp 143.4 M/th dari 5,916 lahan kosong (tarif terpublikasi + median untuk yang tanpa tarif)",
     "Rata-rata Rp 24.2 jt/lahan/th; konservatif dipotong 15% karena lahan termahal paling sulit terisi",
     "Terisi 25% / 40% / 55% dari lahan kosong dalam 2 tahun",
     "Insentif pengisian Rp 2 jt per lahan; tim program Rp 3 M/th; alat & kampanye Rp 1 M"
@@ -123,45 +123,45 @@
    "skenario": {
     "konservatif": {
      "unit": 1479,
-     "pendapatan": 30470468423,
-     "pendapatan_per_unit": 20602075,
+     "pendapatan": 30467543942,
+     "pendapatan_per_unit": 20600097,
      "omzet_mitra": 0,
      "capex_pertamina": 3958000000,
      "capex_mitra": 0,
      "opex_pertamina": 3000000000,
-     "net": 27470468423,
+     "net": 27467543942,
      "payback_tahun": 0.4,
-     "npv": 145311671492,
-     "npv_20": 210389118173,
-     "pendapatan_horizon": 252728309494
+     "npv": 145295780377,
+     "npv_20": 210366298972,
+     "pendapatan_horizon": 252701404266
     },
     "dasar": {
-     "unit": 2367,
-     "pendapatan": 57370718497,
-     "pendapatan_per_unit": 24237735,
+     "unit": 2366,
+     "pendapatan": 57340976786,
+     "pendapatan_per_unit": 24235409,
      "omzet_mitra": 0,
-     "capex_pertamina": 5734000000,
+     "capex_pertamina": 5732000000,
      "capex_mitra": 0,
      "opex_pertamina": 3000000000,
-     "net": 54370718497,
+     "net": 54340976786,
      "payback_tahun": 0.3,
-     "npv": 289706877225,
-     "npv_20": 418510925247,
-     "pendapatan_horizon": 500210610169
+     "npv": 289547266026,
+     "npv_20": 418280856036,
+     "pendapatan_horizon": 499936986433
     },
     "optimis": {
      "unit": 3254,
-     "pendapatan": 78869589348,
-     "pendapatan_per_unit": 24237735,
+     "pendapatan": 78862019637,
+     "pendapatan_per_unit": 24235409,
      "omzet_mitra": 0,
      "capex_pertamina": 7508000000,
      "capex_mitra": 0,
      "opex_pertamina": 3000000000,
-     "net": 75869589348,
+     "net": 75862019637,
      "payback_tahun": 0.2,
-     "npv": 404753942671,
-     "npv_20": 584488742947,
-     "pendapatan_horizon": 698000222006
+     "npv": 404712810198,
+     "npv_20": 584429677855,
+     "pendapatan_horizon": 697930580664
     }
    }
   },
@@ -233,10 +233,10 @@
    "impact": 7.1,
    "effort": 6.6,
    "unit": "ruang ATM dikonversi jadi kiosk digital",
-   "pool": 5784,
+   "pool": 5783,
    "model": "Pendapatan yang dipertahankan: ruang ATM yang ditinggalkan bank disewakan ulang ke penyedia kiosk digital.",
    "asumsi": [
-    "5,784 lahan ATM/perbankan, tarif median Rp 20 jt/th (segmen termahal kedua)",
+    "5,783 lahan ATM/perbankan, tarif median Rp 20 jt/th (segmen termahal kedua)",
     "10% / 20% / 30% ruang ATM diperkirakan ditinggalkan bank dalam 5 tahun (transaksi ATM nasional menurun) dan berhasil dikonversi",
     "Tarif kiosk digital 70% / 85% / 100% dari tarif ATM; kiosk Rp 40 jt (mitra)",
     "Ini pendapatan yang diselamatkan, bukan tambahan; tanpa konversi, lahan itu menjadi kosong"
@@ -538,10 +538,10 @@
    "impact": 7.6,
    "effort": 2.1,
    "unit": "lahan tersewa yang ditarif ulang",
-   "pool": 18199,
+   "pool": 18197,
    "model": "Kenaikan tarif pada perpanjangan kontrak lewat tarif acuan (segmen × kota × posisi × luas).",
    "asumsi": [
-    "Rent roll lahan tersewa dengan tarif valid Rp 455 M/th (18,199 lahan); 9,874 lahan tersewa tanpa tarif valid tidak dihitung",
+    "Rent roll lahan tersewa dengan tarif valid Rp 455 M/th (18,197 lahan); 9,873 lahan tersewa tanpa tarif valid tidak dihitung",
     "Kenaikan rata-rata 3% / 6% / 10% pada lahan yang diperbarui; 30% / 50% / 70% lahan diperbarui dalam 3 tahun",
     "Rentang P25–P75 tarif selebar 3,2× menunjukkan ruang standardisasi; kenaikan 10% masih di bawah dispersi itu",
     "Model tarif + integrasi sistem Rp 2 M; analis harga Rp 1 M/th"
@@ -549,46 +549,46 @@
    "overlap": null,
    "skenario": {
     "konservatif": {
-     "unit": 5460,
-     "pendapatan": 4094576953,
-     "pendapatan_per_unit": 749923,
+     "unit": 5459,
+     "pendapatan": 4094132979,
+     "pendapatan_per_unit": 749979,
      "omzet_mitra": 0,
      "capex_pertamina": 2000000000,
      "capex_mitra": 0,
      "opex_pertamina": 1000000000,
-     "net": 3094576953,
+     "net": 3094132979,
      "payback_tahun": 1.3,
-     "npv": 14815384365,
-     "npv_20": 22146426690,
-     "pendapatan_horizon": 28470107971
+     "npv": 14812971886,
+     "npv_20": 22142962436,
+     "pendapatan_horizon": 28466023404
     },
     "dasar": {
-     "unit": 9100,
-     "pendapatan": 13648589844,
-     "pendapatan_per_unit": 1499845,
+     "unit": 9098,
+     "pendapatan": 13646609943,
+     "pendapatan_per_unit": 1499957,
      "omzet_mitra": 0,
      "capex_pertamina": 2000000000,
      "capex_mitra": 0,
      "opex_pertamina": 1000000000,
-     "net": 12648589844,
+     "net": 12646609943,
      "payback_tahun": 0.4,
-     "npv": 66730202260,
-     "npv_20": 96694668775,
-     "pendapatan_horizon": 116367026569
+     "npv": 66719443828,
+     "npv_20": 96679219963,
+     "pendapatan_horizon": 116348811479
     },
     "optimis": {
-     "unit": 12739,
-     "pendapatan": 31844209895,
-     "pendapatan_per_unit": 2499742,
+     "unit": 12738,
+     "pendapatan": 31844089811,
+     "pendapatan_per_unit": 2499929,
      "omzet_mitra": 0,
      "capex_pertamina": 2000000000,
      "capex_mitra": 0,
      "opex_pertamina": 1000000000,
-     "net": 30844209895,
+     "net": 30844089811,
      "payback_tahun": 0.2,
-     "npv": 165601986525,
-     "npv_20": 238671815330,
-     "pendapatan_horizon": 283766731038
+     "npv": 165601334006,
+     "npv_20": 238670878331,
+     "pendapatan_horizon": 283765626259
     }
    }
   },
@@ -852,11 +852,11 @@
     "A9",
     "A11"
    ],
-   "pendapatan": 41141845953,
+   "pendapatan": 41141401979,
    "omzet_mitra": 125020180000,
    "capex_pertamina": 91084000000,
    "capex_mitra": 213220000000,
-   "npv": 93893375855
+   "npv": 93890963376
   },
   "dasar": {
    "ids": [
@@ -872,11 +872,11 @@
     "A9",
     "A11"
    ],
-   "pendapatan": 141175365444,
+   "pendapatan": 141173385543,
    "omzet_mitra": 563076756000,
    "capex_pertamina": 186473000000,
    "capex_mitra": 489230000000,
-   "npv": 537178404276
+   "npv": 537167645844
   },
   "optimis": {
    "ids": [
@@ -891,11 +891,11 @@
     "A9",
     "A11"
    ],
-   "pendapatan": 340414409895,
+   "pendapatan": 340414289811,
    "omzet_mitra": 1480500000000,
    "capex_pertamina": 288362500000,
    "capex_mitra": 552275000000,
-   "npv": 1517375284764
+   "npv": 1517374632245
   }
  }
 }

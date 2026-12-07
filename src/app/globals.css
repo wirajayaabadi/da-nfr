@@ -350,6 +350,10 @@ html:has(.alp-site) body {
   margin-top: 3.4cqh;
 }
 
+.alp-cover-cta--materi {
+  margin-top: 12px;
+}
+
 .alp-chapter--center .alp-cover-cta {
   justify-content: center;
 }
@@ -618,6 +622,16 @@ html:has(.alp-site) body {
   }
   .alp-cover-cta {
     margin-top: 2.6cqh;
+  }
+  .alp-cover-cta--materi {
+    margin-top: 10px;
+    gap: 10px;
+  }
+  /* Dua tombol materi muat sebaris di layar 360–390 px. */
+  .alp-cover-cta--materi .alp-btn {
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 18px;
   }
   .alp-chapter,
   .alp-chapter--left,

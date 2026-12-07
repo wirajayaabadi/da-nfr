@@ -166,7 +166,9 @@ function buildCanopy({ kit, mats, root, logoHooks }: BuildContext) {
   g.position.set(center[0], SURFACE, center[1]);
   root.add(g);
 
-  kit.box(g, [W, 0.1, D], [0, Y + 0.05, 0], mats.canopyUnderside, 0, { cast: true });
+  // Plafon 1 cm di bawah pita merah: bila sebidang, sisi bawah keduanya berkedip (z-fighting)
+  // saat dilihat dari bawah kanopi, seperti di simulasi /simulasi.
+  kit.box(g, [W, 0.1, D], [0, Y + 0.04, 0], mats.canopyUnderside, 0, { cast: true });
   kit.box(g, [W + 0.2, F, D + 0.2], [0, Y + F / 2, 0], mats.white, 0.04, { cast: true });
   kit.box(g, [W + 0.24, redBand, D + 0.24], [0, Y + redBand / 2, 0], mats.red, 0.03);
   const s0 = Y + redBand + 0.035;

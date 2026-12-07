@@ -1,0 +1,3922 @@
+{
+ "sumber": "Brightspace, potret 14 November 2026",
+ "ringkasan": {
+  "tersewa": 28070,
+  "spbu_tersewa": 5569,
+  "pertamina": 13090,
+  "pihak_lain": 14980,
+  "pihak_lain_pct": 53.4,
+  "top3": [
+   "Perbankan & ATM",
+   "F&B / Kuliner",
+   "Minimarket & Ritel"
+  ],
+  "top3_pct": 71.9,
+  "cobrand_ruang": 678,
+  "cobrand_spbu": 459,
+  "spbu_tanpa_pihak_lain": 1588,
+  "spbu_maks1": 3299,
+  "merek": 90,
+  "nonbank_ruang": 9125,
+  "nonbank_bermerek_pct": 47.8,
+  "operator_grup_pertamina": 1006
+ },
+ "komposisi": [
+  {
+   "milik": "Pertamina",
+   "bagian": "LPG & Bright Gas",
+   "ruang": 6683
+  },
+  {
+   "milik": "Pertamina",
+   "bagian": "Pelumas",
+   "ruang": 5889
+  },
+  {
+   "milik": "Pertamina",
+   "bagian": "PLTS Pertamina Power",
+   "ruang": 357
+  },
+  {
+   "milik": "Pertamina",
+   "bagian": "Bright Store, Bright Cafe, lainnya",
+   "ruang": 161
+  },
+  {
+   "milik": "Pihak lain",
+   "bagian": "Perbankan & ATM",
+   "ruang": 5855
+  },
+  {
+   "milik": "Pihak lain",
+   "bagian": "F&B / Kuliner",
+   "ruang": 2755
+  },
+  {
+   "milik": "Pihak lain",
+   "bagian": "Minimarket & Ritel",
+   "ruang": 2161
+  },
+  {
+   "milik": "Pihak lain",
+   "bagian": "Nitrogen & Perawatan",
+   "ruang": 1476
+  },
+  {
+   "milik": "Pihak lain",
+   "bagian": "Kategori lain",
+   "ruang": 2733
+  }
+ ],
+ "kategori": [
+  {
+   "kategori": "Perbankan & ATM",
+   "ruang": 5855,
+   "spbu": 2516,
+   "persen": 39.1,
+   "merek": 34,
+   "ruang_bermerek": 5813,
+   "ruang_lokal": 42
+  },
+  {
+   "kategori": "F&B / Kuliner",
+   "ruang": 2792,
+   "spbu": 1470,
+   "persen": 18.6,
+   "merek": 18,
+   "ruang_bermerek": 1485,
+   "ruang_lokal": 1307
+  },
+  {
+   "kategori": "Minimarket & Ritel",
+   "ruang": 2176,
+   "spbu": 1419,
+   "persen": 14.5,
+   "merek": 5,
+   "ruang_bermerek": 1367,
+   "ruang_lokal": 809
+  },
+  {
+   "kategori": "Nitrogen & Perawatan",
+   "ruang": 1475,
+   "spbu": 1154,
+   "persen": 9.8,
+   "merek": 12,
+   "ruang_bermerek": 747,
+   "ruang_lokal": 728
+  },
+  {
+   "kategori": "Otomotif & Pameran",
+   "ruang": 832,
+   "spbu": 327,
+   "persen": 5.6,
+   "merek": 7,
+   "ruang_bermerek": 315,
+   "ruang_lokal": 517
+  },
+  {
+   "kategori": "Energi Baru (EV/PLTS)",
+   "ruang": 226,
+   "spbu": 167,
+   "persen": 1.5,
+   "merek": 8,
+   "ruang_bermerek": 199,
+   "ruang_lokal": 27
+  },
+  {
+   "kategori": "Logistik & Ekspedisi",
+   "ruang": 108,
+   "spbu": 83,
+   "persen": 0.7,
+   "merek": 4,
+   "ruang_bermerek": 91,
+   "ruang_lokal": 17
+  },
+  {
+   "kategori": "Jasa & lainnya",
+   "ruang": 1516,
+   "spbu": 942,
+   "persen": 10.1,
+   "merek": 2,
+   "ruang_bermerek": 157,
+   "ruang_lokal": 1359
+  }
+ ],
+ "sebaran": [
+  {
+   "jumlah": "0",
+   "spbu": 1588
+  },
+  {
+   "jumlah": "1",
+   "spbu": 1711
+  },
+  {
+   "jumlah": "2",
+   "spbu": 1123
+  },
+  {
+   "jumlah": "3",
+   "spbu": 643
+  },
+  {
+   "jumlah": "4",
+   "spbu": 291
+  },
+  {
+   "jumlah": "5+",
+   "spbu": 213
+  }
+ ],
+ "dominan": [
+  {
+   "kelompok": "Perbankan & ATM",
+   "spbu": 1439
+  },
+  {
+   "kelompok": "F&B / Kuliner",
+   "spbu": 489
+  },
+  {
+   "kelompok": "Minimarket & Ritel",
+   "spbu": 429
+  },
+  {
+   "kelompok": "Nitrogen & Perawatan",
+   "spbu": 341
+  },
+  {
+   "kelompok": "Kategori lain",
+   "spbu": 358
+  },
+  {
+   "kelompok": "Seri (campuran)",
+   "spbu": 925
+  },
+  {
+   "kelompok": "Tanpa pihak lain",
+   "spbu": 1588
+  }
+ ],
+ "dominan_wilayah": [
+  {
+   "wilayah": "Jawa",
+   "spbu": 3348,
+   "Perbankan & ATM": 855,
+   "F&B / Kuliner": 375,
+   "Minimarket & Ritel": 230,
+   "Nitrogen & Perawatan": 217,
+   "Kategori lain": 248,
+   "Seri (campuran)": 703,
+   "Tanpa pihak lain": 720
+  },
+  {
+   "wilayah": "Sumatera",
+   "spbu": 1202,
+   "Perbankan & ATM": 356,
+   "F&B / Kuliner": 85,
+   "Minimarket & Ritel": 125,
+   "Nitrogen & Perawatan": 32,
+   "Kategori lain": 78,
+   "Seri (campuran)": 123,
+   "Tanpa pihak lain": 403
+  },
+  {
+   "wilayah": "Sulawesi",
+   "spbu": 334,
+   "Perbankan & ATM": 88,
+   "F&B / Kuliner": 11,
+   "Minimarket & Ritel": 34,
+   "Nitrogen & Perawatan": 27,
+   "Kategori lain": 8,
+   "Seri (campuran)": 33,
+   "Tanpa pihak lain": 133
+  },
+  {
+   "wilayah": "Bali dan Nusa Tenggara",
+   "spbu": 333,
+   "Perbankan & ATM": 76,
+   "F&B / Kuliner": 2,
+   "Minimarket & Ritel": 21,
+   "Nitrogen & Perawatan": 12,
+   "Kategori lain": 11,
+   "Seri (campuran)": 29,
+   "Tanpa pihak lain": 182
+  },
+  {
+   "wilayah": "Kalimantan",
+   "spbu": 281,
+   "Perbankan & ATM": 52,
+   "F&B / Kuliner": 16,
+   "Minimarket & Ritel": 17,
+   "Nitrogen & Perawatan": 33,
+   "Kategori lain": 13,
+   "Seri (campuran)": 26,
+   "Tanpa pihak lain": 124
+  },
+  {
+   "wilayah": "Maluku, Papua, dan lainnya",
+   "spbu": 71,
+   "Perbankan & ATM": 12,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 2,
+   "Nitrogen & Perawatan": 20,
+   "Kategori lain": 0,
+   "Seri (campuran)": 11,
+   "Tanpa pihak lain": 26
+  }
+ ],
+ "bank": {
+  "ruang": 5855,
+  "spbu": 2516,
+  "bank": 34,
+  "tanpa_nama": 42,
+  "spbu_tanpa_bank": 3053,
+  "kelompok": [
+   {
+    "kelompok": "Bank BUMN",
+    "ruang": 3886,
+    "spbu": 2142,
+    "bank": 5
+   },
+   {
+    "kelompok": "Bank swasta nasional",
+    "ruang": 1557,
+    "spbu": 950,
+    "bank": 9
+   },
+   {
+    "kelompok": "Bank daerah (BPD) dan BPR",
+    "ruang": 370,
+    "spbu": 228,
+    "bank": 20
+   }
+  ]
+ },
+ "merek": [
+  {
+   "merek": "BNI",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank BUMN",
+   "spbu": 1056,
+   "ruang": 1296,
+   "provinsi": 30,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 23,
+    "CODO": 40,
+    "DODO": 993
+   },
+   "wilayah": {
+    "Jawa": 715,
+    "Sumatera": 205,
+    "Bali dan Nusa Tenggara": 46,
+    "Sulawesi": 44,
+    "Kalimantan": 39,
+    "Maluku, Papua, dan lainnya": 7
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 229
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 184
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 176
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 68
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 56
+    }
+   ]
+  },
+  {
+   "merek": "Bank Mandiri",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank BUMN",
+   "spbu": 1008,
+   "ruang": 1191,
+   "provinsi": 31,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 34,
+    "CODO": 52,
+    "DODO": 922
+   },
+   "wilayah": {
+    "Jawa": 694,
+    "Sumatera": 190,
+    "Bali dan Nusa Tenggara": 46,
+    "Sulawesi": 35,
+    "Kalimantan": 29,
+    "Maluku, Papua, dan lainnya": 14
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 245
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 144
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 131
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 79
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 75
+    }
+   ]
+  },
+  {
+   "merek": "BCA",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 559,
+   "ruang": 659,
+   "provinsi": 23,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 104,
+    "CODO": 33,
+    "DODO": 422
+   },
+   "wilayah": {
+    "Jawa": 431,
+    "Sumatera": 79,
+    "Kalimantan": 20,
+    "Bali dan Nusa Tenggara": 16,
+    "Sulawesi": 13
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 139
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 86
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 68
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 65
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 63
+    }
+   ]
+  },
+  {
+   "merek": "BRI",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank BUMN",
+   "spbu": 528,
+   "ruang": 634,
+   "provinsi": 32,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 47,
+    "DODO": 481
+   },
+   "wilayah": {
+    "Jawa": 283,
+    "Sumatera": 130,
+    "Sulawesi": 64,
+    "Kalimantan": 23,
+    "Bali dan Nusa Tenggara": 19,
+    "Maluku, Papua, dan lainnya": 9
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 97
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 65
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 55
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 40
+    },
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 40
+    }
+   ]
+  },
+  {
+   "merek": "CIMB Niaga",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 443,
+   "ruang": 687,
+   "provinsi": 17,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 30,
+    "CODO": 8,
+    "DODO": 405
+   },
+   "wilayah": {
+    "Jawa": 385,
+    "Sumatera": 35,
+    "Bali dan Nusa Tenggara": 14,
+    "Sulawesi": 8,
+    "Kalimantan": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 129
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 96
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 65
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 53
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 30
+    }
+   ]
+  },
+  {
+   "merek": "Indomaret",
+   "kategori": "Minimarket & Ritel",
+   "kelompok_bank": null,
+   "spbu": 420,
+   "ruang": 492,
+   "provinsi": 21,
+   "cobrand_spbu": 214,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 31,
+    "DODO": 389
+   },
+   "wilayah": {
+    "Jawa": 278,
+    "Sumatera": 96,
+    "Bali dan Nusa Tenggara": 22,
+    "Kalimantan": 15,
+    "Sulawesi": 8,
+    "Maluku, Papua, dan lainnya": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 103
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 62
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 40
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 36
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 32
+    }
+   ]
+  },
+  {
+   "merek": "BSI",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank BUMN",
+   "spbu": 413,
+   "ruang": 497,
+   "provinsi": 25,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 21,
+    "CODO": 29,
+    "DODO": 363
+   },
+   "wilayah": {
+    "Jawa": 235,
+    "Sumatera": 147,
+    "Sulawesi": 15,
+    "Bali dan Nusa Tenggara": 10,
+    "Kalimantan": 6
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 90
+    },
+    {
+     "provinsi": "Aceh",
+     "spbu": 75
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 58
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 36
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 25
+    }
+   ]
+  },
+  {
+   "merek": "Alfamart",
+   "kategori": "Minimarket & Ritel",
+   "kelompok_bank": null,
+   "spbu": 372,
+   "ruang": 838,
+   "provinsi": 24,
+   "cobrand_spbu": 247,
+   "jenis": {
+    "COCO": 3,
+    "CODO": 20,
+    "DODO": 349
+   },
+   "wilayah": {
+    "Jawa": 270,
+    "Sumatera": 68,
+    "Sulawesi": 13,
+    "Bali dan Nusa Tenggara": 11,
+    "Kalimantan": 6,
+    "Maluku, Papua, dan lainnya": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 115
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 101
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 36
+    },
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 25
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 11
+    }
+   ]
+  },
+  {
+   "merek": "Es Teh Poci",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 362,
+   "ruang": 640,
+   "provinsi": 17,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 5,
+    "CODO": 8,
+    "DODO": 349
+   },
+   "wilayah": {
+    "Jawa": 325,
+    "Sumatera": 24,
+    "Kalimantan": 10,
+    "Sulawesi": 3
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 165
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 92
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 56
+    },
+    {
+     "provinsi": "Jambi",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Kalimantan Barat",
+     "spbu": 8
+    }
+   ]
+  },
+  {
+   "merek": "Albarokah Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 276,
+   "ruang": 309,
+   "provinsi": 25,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 12,
+    "CODO": 11,
+    "DODO": 253
+   },
+   "wilayah": {
+    "Jawa": 113,
+    "Sulawesi": 80,
+    "Maluku, Papua, dan lainnya": 34,
+    "Kalimantan": 33,
+    "Bali dan Nusa Tenggara": 10,
+    "Sumatera": 6
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 63
+    },
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 53
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 37
+    },
+    {
+     "provinsi": "Kalimantan Timur",
+     "spbu": 15
+    },
+    {
+     "provinsi": "Sulawesi Tengah",
+     "spbu": 15
+    }
+   ]
+  },
+  {
+   "merek": "Kebab Baba Rafi",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 189,
+   "ruang": 225,
+   "provinsi": 11,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 21,
+    "CODO": 9,
+    "DODO": 159
+   },
+   "wilayah": {
+    "Jawa": 171,
+    "Kalimantan": 7,
+    "Sumatera": 7,
+    "Bali dan Nusa Tenggara": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 56
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 54
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 21
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 19
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 12
+    }
+   ]
+  },
+  {
+   "merek": "Kopi Kenangan",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 151,
+   "ruang": 172,
+   "provinsi": 15,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 19,
+    "CODO": 3,
+    "DODO": 129
+   },
+   "wilayah": {
+    "Jawa": 119,
+    "Sumatera": 22,
+    "Sulawesi": 5,
+    "Kalimantan": 5
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 40
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 28
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 22
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 19
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 17
+    }
+   ]
+  },
+  {
+   "merek": "BTN",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank BUMN",
+   "spbu": 134,
+   "ruang": 268,
+   "provinsi": 20,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 4,
+    "CODO": 4,
+    "DODO": 126
+   },
+   "wilayah": {
+    "Jawa": 106,
+    "Sumatera": 18,
+    "Sulawesi": 4,
+    "Bali dan Nusa Tenggara": 3,
+    "Kalimantan": 3
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 44
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 19
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 14
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 14
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 8
+    }
+   ]
+  },
+  {
+   "merek": "Roti'O",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 130,
+   "ruang": 134,
+   "provinsi": 21,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 12,
+    "CODO": 6,
+    "DODO": 112
+   },
+   "wilayah": {
+    "Jawa": 92,
+    "Sumatera": 22,
+    "Kalimantan": 8,
+    "Sulawesi": 6,
+    "Maluku, Papua, dan lainnya": 1,
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 39
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 16
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 14
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 11
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 10
+    }
+   ]
+  },
+  {
+   "merek": "Grab",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 84,
+   "ruang": 107,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 31,
+    "CODO": 0,
+    "DODO": 53
+   },
+   "wilayah": {
+    "Jawa": 84
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 41
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 27
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 16
+    }
+   ]
+  },
+  {
+   "merek": "Al Ma'soem",
+   "kategori": "Jasa & lainnya",
+   "kelompok_bank": null,
+   "spbu": 70,
+   "ruang": 132,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 69
+   },
+   "wilayah": {
+    "Jawa": 70
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 70
+    }
+   ]
+  },
+  {
+   "merek": "Yamaha",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 64,
+   "ruang": 87,
+   "provinsi": 6,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 2,
+    "CODO": 1,
+    "DODO": 61
+   },
+   "wilayah": {
+    "Jawa": 62,
+    "Sumatera": 1,
+    "Kalimantan": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 26
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 19
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 16
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank BJB",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 59,
+   "ruang": 68,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 2,
+    "CODO": 1,
+    "DODO": 56
+   },
+   "wilayah": {
+    "Jawa": 54,
+    "Sumatera": 3,
+    "Bali dan Nusa Tenggara": 1,
+    "Kalimantan": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 42
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 10
+    },
+    {
+     "provinsi": "Kep. Bangka Belitung",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Honda",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 57,
+   "ruang": 77,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 56
+   },
+   "wilayah": {
+    "Jawa": 50,
+    "Sumatera": 7
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 24
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 17
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Kep. Bangka Belitung",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Danamon",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 54,
+   "ruang": 85,
+   "provinsi": 14,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 52
+   },
+   "wilayah": {
+    "Jawa": 29,
+    "Sumatera": 20,
+    "Sulawesi": 3,
+    "Bali dan Nusa Tenggara": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 10
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 8
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 8
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 6
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 4
+    }
+   ]
+  },
+  {
+   "merek": "8Clean",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 52,
+   "ruang": 61,
+   "provinsi": 8,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 32,
+    "CODO": 0,
+    "DODO": 20
+   },
+   "wilayah": {
+    "Jawa": 47,
+    "Bali dan Nusa Tenggara": 3,
+    "Kalimantan": 1,
+    "Maluku, Papua, dan lainnya": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 34
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "Dunkin'",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 46,
+   "ruang": 53,
+   "provinsi": 6,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 2,
+    "CODO": 1,
+    "DODO": 43
+   },
+   "wilayah": {
+    "Jawa": 46
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 19
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 16
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 3
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "PLTS BKL",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 46,
+   "ruang": 47,
+   "provinsi": 8,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 44
+   },
+   "wilayah": {
+    "Jawa": 44,
+    "Sumatera": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 18
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 8
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 5
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "N2 Nitrolite",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 44,
+   "ruang": 53,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 43
+   },
+   "wilayah": {
+    "Jawa": 44
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 42
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "AJ Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 41,
+   "ruang": 53,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 41
+   },
+   "wilayah": {
+    "Jawa": 41
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 41
+    }
+   ]
+  },
+  {
+   "merek": "Bank Jateng",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 39,
+   "ruang": 48,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 37
+   },
+   "wilayah": {
+    "Jawa": 39
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 39
+    }
+   ]
+  },
+  {
+   "merek": "Maybank",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 37,
+   "ruang": 48,
+   "provinsi": 10,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 36
+   },
+   "wilayah": {
+    "Jawa": 24,
+    "Bali dan Nusa Tenggara": 5,
+    "Sumatera": 5,
+    "Kalimantan": 2,
+    "Maluku, Papua, dan lainnya": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 11
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Warung Mulyadi",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 37,
+   "ruang": 56,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 2,
+    "CODO": 0,
+    "DODO": 35
+   },
+   "wilayah": {
+    "Jawa": 31,
+    "Sumatera": 5,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 16
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Lampung",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Riau",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "3 Wax",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 35,
+   "ruang": 44,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 3,
+    "CODO": 2,
+    "DODO": 30
+   },
+   "wilayah": {
+    "Jawa": 35
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 22
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 8
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 4
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Champions Autocare",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 33,
+   "ruang": 35,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 6,
+    "CODO": 0,
+    "DODO": 27
+   },
+   "wilayah": {
+    "Jawa": 31,
+    "Sulawesi": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 19
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 7
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 3
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "VGreen",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 33,
+   "ruang": 38,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 32
+   },
+   "wilayah": {
+    "Jawa": 28,
+    "Sumatera": 4,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 11
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 11
+    },
+    {
+     "provinsi": "Lampung",
+     "spbu": 4
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "GO Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 31,
+   "ruang": 45,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 29
+   },
+   "wilayah": {
+    "Jawa": 31
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 29
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Tomoro Coffee",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 31,
+   "ruang": 36,
+   "provinsi": 6,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 23,
+    "CODO": 2,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Jawa": 24,
+    "Sumatera": 6,
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 18
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Nitrogen Berlian Kalimantan",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 28,
+   "ruang": 36,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 4,
+    "DODO": 24
+   },
+   "wilayah": {
+    "Kalimantan": 28
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kalimantan Selatan",
+     "spbu": 14
+    },
+    {
+     "provinsi": "Kalimantan Tengah",
+     "spbu": 10
+    },
+    {
+     "provinsi": "Kalimantan Timur",
+     "spbu": 4
+    }
+   ]
+  },
+  {
+   "merek": "AR Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 27,
+   "ruang": 37,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 27
+   },
+   "wilayah": {
+    "Jawa": 27
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 24
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "Bank Aceh",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 27,
+   "ruang": 84,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 5,
+    "DODO": 22
+   },
+   "wilayah": {
+    "Sumatera": 27
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Aceh",
+     "spbu": 25
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "J&T Express",
+   "kategori": "Logistik & Ekspedisi",
+   "kelompok_bank": null,
+   "spbu": 27,
+   "ruang": 27,
+   "provinsi": 8,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 3,
+    "DODO": 24
+   },
+   "wilayah": {
+    "Jawa": 13,
+    "Sumatera": 7,
+    "Kalimantan": 6,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 6
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Riau",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Kalimantan Tengah",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Kalimantan Barat",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "POM Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 25,
+   "ruang": 31,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 24
+   },
+   "wilayah": {
+    "Jawa": 25
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 24
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "CFC",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 24,
+   "ruang": 27,
+   "provinsi": 9,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 5,
+    "DODO": 18
+   },
+   "wilayah": {
+    "Jawa": 18,
+    "Sumatera": 4,
+    "Kalimantan": 1,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 12
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Kalimantan Barat",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Daihatsu",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 24,
+   "ruang": 28,
+   "provinsi": 6,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 23
+   },
+   "wilayah": {
+    "Jawa": 19,
+    "Sumatera": 5
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 8
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 7
+    },
+    {
+     "provinsi": "Riau",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "KFC",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 24,
+   "ruang": 42,
+   "provinsi": 9,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 2,
+    "CODO": 1,
+    "DODO": 21
+   },
+   "wilayah": {
+    "Sumatera": 12,
+    "Jawa": 11,
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 7
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 4
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sumatera Barat",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Kymco",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 24,
+   "ruang": 27,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 16,
+    "CODO": 0,
+    "DODO": 8
+   },
+   "wilayah": {
+    "Jawa": 24
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 24
+    }
+   ]
+  },
+  {
+   "merek": "Electrum",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 23,
+   "ruang": 28,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 6,
+    "CODO": 0,
+    "DODO": 17
+   },
+   "wilayah": {
+    "Jawa": 23
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 23
+    }
+   ]
+  },
+  {
+   "merek": "Top Nitrogen",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 23,
+   "ruang": 23,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 22
+   },
+   "wilayah": {
+    "Jawa": 23
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Banten",
+     "spbu": 11
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 6
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    }
+   ]
+  },
+  {
+   "merek": "Bank Sumsel Babel",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 22,
+   "ruang": 42,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 4,
+    "DODO": 17
+   },
+   "wilayah": {
+    "Sumatera": 22
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 18
+    },
+    {
+     "provinsi": "Kep. Bangka Belitung",
+     "spbu": 4
+    }
+   ]
+  },
+  {
+   "merek": "FnGo Mini Mart",
+   "kategori": "Minimarket & Ritel",
+   "kelompok_bank": null,
+   "spbu": 21,
+   "ruang": 22,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 21
+   },
+   "wilayah": {
+    "Jawa": 21
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 20
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Voltron",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 21,
+   "ruang": 23,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 2,
+    "DODO": 18
+   },
+   "wilayah": {
+    "Jawa": 21
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 13
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 2
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "NitroPlus",
+   "kategori": "Nitrogen & Perawatan",
+   "kelompok_bank": null,
+   "spbu": 20,
+   "ruang": 20,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 20
+   },
+   "wilayah": {
+    "Jawa": 20
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 8
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 6
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 6
+    }
+   ]
+  },
+  {
+   "merek": "Panin",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 20,
+   "ruang": 25,
+   "provinsi": 10,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 3,
+    "DODO": 17
+   },
+   "wilayah": {
+    "Jawa": 8,
+    "Sumatera": 6,
+    "Kalimantan": 3,
+    "Sulawesi": 1,
+    "Bali dan Nusa Tenggara": 1,
+    "Maluku, Papua, dan lainnya": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Kalimantan Timur",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Riau",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Xpress Yes248",
+   "kategori": "Jasa & lainnya",
+   "kelompok_bank": null,
+   "spbu": 20,
+   "ruang": 25,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 19
+   },
+   "wilayah": {
+    "Sumatera": 20
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 20
+    }
+   ]
+  },
+  {
+   "merek": "Sinarmas",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 19,
+   "ruang": 23,
+   "provinsi": 10,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 18
+   },
+   "wilayah": {
+    "Sumatera": 9,
+    "Jawa": 6,
+    "Maluku, Papua, dan lainnya": 3,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Kep. Bangka Belitung",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Maluku",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jambi",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Lalamove",
+   "kategori": "Logistik & Ekspedisi",
+   "kelompok_bank": null,
+   "spbu": 17,
+   "ruang": 28,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 17
+   },
+   "wilayah": {
+    "Jawa": 17
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 7
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 6
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 1
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "JNE",
+   "kategori": "Logistik & Ekspedisi",
+   "kelompok_bank": null,
+   "spbu": 16,
+   "ruang": 24,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 15
+   },
+   "wilayah": {
+    "Jawa": 10,
+    "Kalimantan": 5,
+    "Sumatera": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kalimantan Barat",
+     "spbu": 4
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Amanda Brownies",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 15,
+   "ruang": 19,
+   "provinsi": 9,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 14
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Kalimantan": 4,
+    "Sumatera": 4,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Kalimantan Timur",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Kalimantan Selatan",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Permata",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 15,
+   "ruang": 20,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 14
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Bali dan Nusa Tenggara": 5,
+    "Sumatera": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Bali",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 4
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Es Teh Nusantara",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 12,
+   "ruang": 16,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 12
+   },
+   "wilayah": {
+    "Jawa": 9,
+    "Sumatera": 2,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Kopi JJB",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 12,
+   "ruang": 13,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 3,
+    "DODO": 9
+   },
+   "wilayah": {
+    "Jawa": 12
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 12
+    }
+   ]
+  },
+  {
+   "merek": "Lion Parcel",
+   "kategori": "Logistik & Ekspedisi",
+   "kelompok_bank": null,
+   "spbu": 12,
+   "ruang": 12,
+   "provinsi": 7,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 4,
+    "CODO": 0,
+    "DODO": 8
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Sumatera": 3,
+    "Bali dan Nusa Tenggara": 2,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "SGB",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 11,
+   "ruang": 15,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 11,
+    "CODO": 0,
+    "DODO": 0
+   },
+   "wilayah": {
+    "Jawa": 11
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 9
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Swap ID",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 11,
+   "ruang": 12,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 11,
+    "CODO": 0,
+    "DODO": 0
+   },
+   "wilayah": {
+    "Jawa": 11
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 7
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank DIY",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 9,
+   "ruang": 24,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 9
+   },
+   "wilayah": {
+    "Jawa": 7,
+    "Bali dan Nusa Tenggara": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Bank Jatim",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 9,
+   "ruang": 9,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 9
+   },
+   "wilayah": {
+    "Jawa": 9
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 9
+    }
+   ]
+  },
+  {
+   "merek": "Cazgo",
+   "kategori": "Energi Baru (EV/PLTS)",
+   "kelompok_bank": null,
+   "spbu": 9,
+   "ruang": 9,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 8,
+    "CODO": 0,
+    "DODO": 1
+   },
+   "wilayah": {
+    "Jawa": 9
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 8
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Holland Bakery",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 9,
+   "ruang": 13,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 3,
+    "CODO": 0,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Sumatera": 2,
+    "Sulawesi": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Lampung",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Riau",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Sulawesi Utara",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "A&W",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 8,
+   "ruang": 8,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 7
+   },
+   "wilayah": {
+    "Jawa": 8
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "BPR",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 8,
+   "ruang": 10,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 1,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Sumatera": 8
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 8
+    }
+   ]
+  },
+  {
+   "merek": "Bank Nagari",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 8,
+   "ruang": 9,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 7
+   },
+   "wilayah": {
+    "Sumatera": 8
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Barat",
+     "spbu": 8
+    }
+   ]
+  },
+  {
+   "merek": "Chatime",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 8,
+   "ruang": 10,
+   "provinsi": 5,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 7
+   },
+   "wilayah": {
+    "Jawa": 5,
+    "Sumatera": 3
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Sumatera Selatan",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank Riau Kepri",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 7,
+   "ruang": 7,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 7
+   },
+   "wilayah": {
+    "Sumatera": 7
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Riau",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Kepulauan Riau",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Bank Sulselbar",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 7,
+   "ruang": 9,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 7
+   },
+   "wilayah": {
+    "Sulawesi": 7
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sulawesi Selatan",
+     "spbu": 7
+    }
+   ]
+  },
+  {
+   "merek": "Circle K",
+   "kategori": "Minimarket & Ritel",
+   "kelompok_bank": null,
+   "spbu": 7,
+   "ruang": 8,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 1,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 1
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "FamilyMart",
+   "kategori": "Minimarket & Ritel",
+   "kelompok_bank": null,
+   "spbu": 7,
+   "ruang": 7,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Jawa": 7
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 5
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "McDonald's",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 7,
+   "ruang": 8,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Jawa": 6,
+    "Sumatera": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 3
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank Bali",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 6,
+   "ruang": 11,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Bali dan Nusa Tenggara": 6
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Bali",
+     "spbu": 6
+    }
+   ]
+  },
+  {
+   "merek": "Bank Bengkulu",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 6,
+   "ruang": 6,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Sumatera": 6
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Bengkulu",
+     "spbu": 6
+    }
+   ]
+  },
+  {
+   "merek": "Bingxue",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 6,
+   "ruang": 6,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 6
+   },
+   "wilayah": {
+    "Sumatera": 4,
+    "Jawa": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Lampung",
+     "spbu": 4
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Roti Boy",
+   "kategori": "F&B / Kuliner",
+   "kelompok_bank": null,
+   "spbu": 6,
+   "ruang": 7,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Jawa": 6
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 6
+    }
+   ]
+  },
+  {
+   "merek": "Bank Jambi",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 5,
+   "ruang": 8,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Sumatera": 5
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jambi",
+     "spbu": 5
+    }
+   ]
+  },
+  {
+   "merek": "Bank NTB Syariah",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 5,
+   "ruang": 12,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Bali dan Nusa Tenggara": 5
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Nusa Tenggara Barat",
+     "spbu": 5
+    }
+   ]
+  },
+  {
+   "merek": "Muamalat",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 5,
+   "ruang": 6,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 4
+   },
+   "wilayah": {
+    "Jawa": 3,
+    "Maluku, Papua, dan lainnya": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Maluku",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Toyota",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 5,
+   "ruang": 5,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Jawa": 4,
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Jawa Timur",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Bali",
+     "spbu": 1
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Vespa",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 5,
+   "ruang": 6,
+   "provinsi": 3,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 5
+   },
+   "wilayah": {
+    "Jawa": 5
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 2
+    },
+    {
+     "provinsi": "DKI Jakarta",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank Kalsel",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 4,
+   "ruang": 4,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 2,
+    "DODO": 2
+   },
+   "wilayah": {
+    "Kalimantan": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kalimantan Selatan",
+     "spbu": 4
+    }
+   ]
+  },
+  {
+   "merek": "Bank Kaltimtara",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 4,
+   "ruang": 6,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 4
+   },
+   "wilayah": {
+    "Kalimantan": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kalimantan Timur",
+     "spbu": 4
+    }
+   ]
+  },
+  {
+   "merek": "Bank Mega",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank swasta nasional",
+   "spbu": 4,
+   "ruang": 4,
+   "provinsi": 4,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 1,
+    "CODO": 0,
+    "DODO": 3
+   },
+   "wilayah": {
+    "Jawa": 3,
+    "Kalimantan": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Kalimantan Selatan",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Banten",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Tengah",
+     "spbu": 1
+    },
+    {
+     "provinsi": "DI Yogyakarta",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank SulutGo",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 4,
+   "ruang": 4,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 1,
+    "DODO": 3
+   },
+   "wilayah": {
+    "Sulawesi": 4
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sulawesi Utara",
+     "spbu": 2
+    },
+    {
+     "provinsi": "Gorontalo",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Bank Sumut",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 2,
+   "ruang": 7,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 2
+   },
+   "wilayah": {
+    "Sumatera": 2
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 2
+    }
+   ]
+  },
+  {
+   "merek": "Suzuki",
+   "kategori": "Otomotif & Pameran",
+   "kelompok_bank": null,
+   "spbu": 2,
+   "ruang": 5,
+   "provinsi": 2,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 2
+   },
+   "wilayah": {
+    "Sumatera": 1,
+    "Jawa": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Sumatera Utara",
+     "spbu": 1
+    },
+    {
+     "provinsi": "Jawa Barat",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank Lampung",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 1,
+   "ruang": 1,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 1
+   },
+   "wilayah": {
+    "Sumatera": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Lampung",
+     "spbu": 1
+    }
+   ]
+  },
+  {
+   "merek": "Bank NTT",
+   "kategori": "Perbankan & ATM",
+   "kelompok_bank": "Bank daerah (BPD) dan BPR",
+   "spbu": 1,
+   "ruang": 1,
+   "provinsi": 1,
+   "cobrand_spbu": 0,
+   "jenis": {
+    "COCO": 0,
+    "CODO": 0,
+    "DODO": 1
+   },
+   "wilayah": {
+    "Bali dan Nusa Tenggara": 1
+   },
+   "provinsi_teratas": [
+    {
+     "provinsi": "Nusa Tenggara Timur",
+     "spbu": 1
+    }
+   ]
+  }
+ ],
+ "provinsi": [
+  {
+   "provinsi": "Jawa Barat",
+   "spbu": 964,
+   "spbu_tanpa_pihak_lain": 229,
+   "tersewa": 5530,
+   "pihak_lain": 3260,
+   "pihak_lain_pct": 59.0,
+   "Perbankan & ATM": 1224,
+   "F&B / Kuliner": 657,
+   "Minimarket & Ritel": 448,
+   "Nitrogen & Perawatan": 221,
+   "Otomotif & Pameran": 244,
+   "Energi Baru (EV/PLTS)": 24,
+   "Logistik & Ekspedisi": 17,
+   "Jasa & lainnya": 425
+  },
+  {
+   "provinsi": "Jawa Tengah",
+   "spbu": 879,
+   "spbu_tanpa_pihak_lain": 165,
+   "tersewa": 5524,
+   "pihak_lain": 2656,
+   "pihak_lain_pct": 48.1,
+   "Perbankan & ATM": 951,
+   "F&B / Kuliner": 439,
+   "Minimarket & Ritel": 551,
+   "Nitrogen & Perawatan": 402,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 34,
+   "Logistik & Ekspedisi": 18,
+   "Jasa & lainnya": 261
+  },
+  {
+   "provinsi": "Jawa Timur",
+   "spbu": 876,
+   "spbu_tanpa_pihak_lain": 231,
+   "tersewa": 4664,
+   "pihak_lain": 2117,
+   "pihak_lain_pct": 45.4,
+   "Perbankan & ATM": 630,
+   "F&B / Kuliner": 753,
+   "Minimarket & Ritel": 262,
+   "Nitrogen & Perawatan": 183,
+   "Otomotif & Pameran": 10,
+   "Energi Baru (EV/PLTS)": 23,
+   "Logistik & Ekspedisi": 20,
+   "Jasa & lainnya": 236
+  },
+  {
+   "provinsi": "DKI Jakarta",
+   "spbu": 235,
+   "spbu_tanpa_pihak_lain": 23,
+   "tersewa": 2039,
+   "pihak_lain": 1474,
+   "pihak_lain_pct": 72.3,
+   "Perbankan & ATM": 495,
+   "F&B / Kuliner": 195,
+   "Minimarket & Ritel": 71,
+   "Nitrogen & Perawatan": 122,
+   "Otomotif & Pameran": 327,
+   "Energi Baru (EV/PLTS)": 102,
+   "Logistik & Ekspedisi": 10,
+   "Jasa & lainnya": 152
+  },
+  {
+   "provinsi": "Banten",
+   "spbu": 262,
+   "spbu_tanpa_pihak_lain": 45,
+   "tersewa": 1321,
+   "pihak_lain": 929,
+   "pihak_lain_pct": 70.3,
+   "Perbankan & ATM": 396,
+   "F&B / Kuliner": 142,
+   "Minimarket & Ritel": 80,
+   "Nitrogen & Perawatan": 84,
+   "Otomotif & Pameran": 116,
+   "Energi Baru (EV/PLTS)": 23,
+   "Logistik & Ekspedisi": 8,
+   "Jasa & lainnya": 80
+  },
+  {
+   "provinsi": "Sumatera Utara",
+   "spbu": 263,
+   "spbu_tanpa_pihak_lain": 78,
+   "tersewa": 1145,
+   "pihak_lain": 686,
+   "pihak_lain_pct": 59.9,
+   "Perbankan & ATM": 313,
+   "F&B / Kuliner": 122,
+   "Minimarket & Ritel": 92,
+   "Nitrogen & Perawatan": 49,
+   "Otomotif & Pameran": 22,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 2,
+   "Jasa & lainnya": 86
+  },
+  {
+   "provinsi": "Sumatera Selatan",
+   "spbu": 160,
+   "spbu_tanpa_pihak_lain": 68,
+   "tersewa": 741,
+   "pihak_lain": 399,
+   "pihak_lain_pct": 53.8,
+   "Perbankan & ATM": 163,
+   "F&B / Kuliner": 62,
+   "Minimarket & Ritel": 141,
+   "Nitrogen & Perawatan": 4,
+   "Otomotif & Pameran": 4,
+   "Energi Baru (EV/PLTS)": 1,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 24
+  },
+  {
+   "provinsi": "DI Yogyakarta",
+   "spbu": 132,
+   "spbu_tanpa_pihak_lain": 27,
+   "tersewa": 747,
+   "pihak_lain": 370,
+   "pihak_lain_pct": 49.5,
+   "Perbankan & ATM": 156,
+   "F&B / Kuliner": 44,
+   "Minimarket & Ritel": 46,
+   "Nitrogen & Perawatan": 84,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 10,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 30
+  },
+  {
+   "provinsi": "Sulawesi Selatan",
+   "spbu": 146,
+   "spbu_tanpa_pihak_lain": 45,
+   "tersewa": 555,
+   "pihak_lain": 363,
+   "pihak_lain_pct": 65.4,
+   "Perbankan & ATM": 176,
+   "F&B / Kuliner": 31,
+   "Minimarket & Ritel": 46,
+   "Nitrogen & Perawatan": 79,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 1,
+   "Logistik & Ekspedisi": 1,
+   "Jasa & lainnya": 29
+  },
+  {
+   "provinsi": "Kepulauan Riau",
+   "spbu": 46,
+   "spbu_tanpa_pihak_lain": 4,
+   "tersewa": 489,
+   "pihak_lain": 340,
+   "pihak_lain_pct": 69.5,
+   "Perbankan & ATM": 138,
+   "F&B / Kuliner": 63,
+   "Minimarket & Ritel": 42,
+   "Nitrogen & Perawatan": 22,
+   "Otomotif & Pameran": 13,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 4,
+   "Jasa & lainnya": 58
+  },
+  {
+   "provinsi": "Riau",
+   "spbu": 132,
+   "spbu_tanpa_pihak_lain": 30,
+   "tersewa": 542,
+   "pihak_lain": 325,
+   "pihak_lain_pct": 60.0,
+   "Perbankan & ATM": 139,
+   "F&B / Kuliner": 68,
+   "Minimarket & Ritel": 69,
+   "Nitrogen & Perawatan": 8,
+   "Otomotif & Pameran": 6,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 5,
+   "Jasa & lainnya": 30
+  },
+  {
+   "provinsi": "Bali",
+   "spbu": 197,
+   "spbu_tanpa_pihak_lain": 104,
+   "tersewa": 595,
+   "pihak_lain": 242,
+   "pihak_lain_pct": 40.7,
+   "Perbankan & ATM": 125,
+   "F&B / Kuliner": 18,
+   "Minimarket & Ritel": 28,
+   "Nitrogen & Perawatan": 36,
+   "Otomotif & Pameran": 1,
+   "Energi Baru (EV/PLTS)": 1,
+   "Logistik & Ekspedisi": 3,
+   "Jasa & lainnya": 30
+  },
+  {
+   "provinsi": "Aceh",
+   "spbu": 103,
+   "spbu_tanpa_pihak_lain": 15,
+   "tersewa": 355,
+   "pihak_lain": 228,
+   "pihak_lain_pct": 64.2,
+   "Perbankan & ATM": 168,
+   "F&B / Kuliner": 14,
+   "Minimarket & Ritel": 31,
+   "Nitrogen & Perawatan": 2,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 13
+  },
+  {
+   "provinsi": "Sumatera Barat",
+   "spbu": 121,
+   "spbu_tanpa_pihak_lain": 42,
+   "tersewa": 406,
+   "pihak_lain": 209,
+   "pihak_lain_pct": 51.5,
+   "Perbankan & ATM": 127,
+   "F&B / Kuliner": 18,
+   "Minimarket & Ritel": 49,
+   "Nitrogen & Perawatan": 7,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 1,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 7
+  },
+  {
+   "provinsi": "Lampung",
+   "spbu": 183,
+   "spbu_tanpa_pihak_lain": 108,
+   "tersewa": 797,
+   "pihak_lain": 200,
+   "pihak_lain_pct": 25.1,
+   "Perbankan & ATM": 108,
+   "F&B / Kuliner": 46,
+   "Minimarket & Ritel": 32,
+   "Nitrogen & Perawatan": 2,
+   "Otomotif & Pameran": 3,
+   "Energi Baru (EV/PLTS)": 4,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 5
+  },
+  {
+   "provinsi": "Jambi",
+   "spbu": 91,
+   "spbu_tanpa_pihak_lain": 5,
+   "tersewa": 348,
+   "pihak_lain": 199,
+   "pihak_lain_pct": 57.2,
+   "Perbankan & ATM": 47,
+   "F&B / Kuliner": 27,
+   "Minimarket & Ritel": 36,
+   "Nitrogen & Perawatan": 6,
+   "Otomotif & Pameran": 76,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 7
+  },
+  {
+   "provinsi": "Kalimantan Timur",
+   "spbu": 64,
+   "spbu_tanpa_pihak_lain": 19,
+   "tersewa": 243,
+   "pihak_lain": 165,
+   "pihak_lain_pct": 67.9,
+   "Perbankan & ATM": 75,
+   "F&B / Kuliner": 26,
+   "Minimarket & Ritel": 23,
+   "Nitrogen & Perawatan": 25,
+   "Otomotif & Pameran": 1,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 15
+  },
+  {
+   "provinsi": "Nusa Tenggara Barat",
+   "spbu": 76,
+   "spbu_tanpa_pihak_lain": 33,
+   "tersewa": 293,
+   "pihak_lain": 131,
+   "pihak_lain_pct": 44.7,
+   "Perbankan & ATM": 86,
+   "F&B / Kuliner": 5,
+   "Minimarket & Ritel": 30,
+   "Nitrogen & Perawatan": 2,
+   "Otomotif & Pameran": 1,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 2,
+   "Jasa & lainnya": 5
+  },
+  {
+   "provinsi": "Kalimantan Selatan",
+   "spbu": 85,
+   "spbu_tanpa_pihak_lain": 39,
+   "tersewa": 251,
+   "pihak_lain": 126,
+   "pihak_lain_pct": 50.2,
+   "Perbankan & ATM": 72,
+   "F&B / Kuliner": 10,
+   "Minimarket & Ritel": 16,
+   "Nitrogen & Perawatan": 26,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 2
+  },
+  {
+   "provinsi": "Kep. Bangka Belitung",
+   "spbu": 60,
+   "spbu_tanpa_pihak_lain": 34,
+   "tersewa": 336,
+   "pihak_lain": 86,
+   "pihak_lain_pct": 25.6,
+   "Perbankan & ATM": 63,
+   "F&B / Kuliner": 13,
+   "Minimarket & Ritel": 2,
+   "Nitrogen & Perawatan": 0,
+   "Otomotif & Pameran": 6,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 2
+  },
+  {
+   "provinsi": "Kalimantan Barat",
+   "spbu": 78,
+   "spbu_tanpa_pihak_lain": 42,
+   "tersewa": 205,
+   "pihak_lain": 75,
+   "pihak_lain_pct": 36.6,
+   "Perbankan & ATM": 19,
+   "F&B / Kuliner": 16,
+   "Minimarket & Ritel": 11,
+   "Nitrogen & Perawatan": 14,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 2,
+   "Logistik & Ekspedisi": 13,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Bengkulu",
+   "spbu": 43,
+   "spbu_tanpa_pihak_lain": 19,
+   "tersewa": 164,
+   "pihak_lain": 73,
+   "pihak_lain_pct": 44.5,
+   "Perbankan & ATM": 39,
+   "F&B / Kuliner": 6,
+   "Minimarket & Ritel": 13,
+   "Nitrogen & Perawatan": 9,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 6
+  },
+  {
+   "provinsi": "Sulawesi Tengah",
+   "spbu": 55,
+   "spbu_tanpa_pihak_lain": 24,
+   "tersewa": 107,
+   "pihak_lain": 57,
+   "pihak_lain_pct": 53.3,
+   "Perbankan & ATM": 31,
+   "F&B / Kuliner": 1,
+   "Minimarket & Ritel": 5,
+   "Nitrogen & Perawatan": 16,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 4
+  },
+  {
+   "provinsi": "Kalimantan Tengah",
+   "spbu": 49,
+   "spbu_tanpa_pihak_lain": 20,
+   "tersewa": 123,
+   "pihak_lain": 52,
+   "pihak_lain_pct": 42.3,
+   "Perbankan & ATM": 11,
+   "F&B / Kuliner": 4,
+   "Minimarket & Ritel": 9,
+   "Nitrogen & Perawatan": 21,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 4,
+   "Jasa & lainnya": 3
+  },
+  {
+   "provinsi": "Sulawesi Tenggara",
+   "spbu": 47,
+   "spbu_tanpa_pihak_lain": 10,
+   "tersewa": 100,
+   "pihak_lain": 44,
+   "pihak_lain_pct": 44.0,
+   "Perbankan & ATM": 14,
+   "F&B / Kuliner": 4,
+   "Minimarket & Ritel": 22,
+   "Nitrogen & Perawatan": 3,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Maluku",
+   "spbu": 16,
+   "spbu_tanpa_pihak_lain": 6,
+   "tersewa": 63,
+   "pihak_lain": 34,
+   "pihak_lain_pct": 54.0,
+   "Perbankan & ATM": 14,
+   "F&B / Kuliner": 2,
+   "Minimarket & Ritel": 8,
+   "Nitrogen & Perawatan": 7,
+   "Otomotif & Pameran": 2,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Sulawesi Utara",
+   "spbu": 55,
+   "spbu_tanpa_pihak_lain": 36,
+   "tersewa": 80,
+   "pihak_lain": 30,
+   "pihak_lain_pct": 37.5,
+   "Perbankan & ATM": 22,
+   "F&B / Kuliner": 4,
+   "Minimarket & Ritel": 0,
+   "Nitrogen & Perawatan": 3,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Papua",
+   "spbu": 18,
+   "spbu_tanpa_pihak_lain": 5,
+   "tersewa": 57,
+   "pihak_lain": 23,
+   "pihak_lain_pct": 40.4,
+   "Perbankan & ATM": 8,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 5,
+   "Nitrogen & Perawatan": 10,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Nusa Tenggara Timur",
+   "spbu": 60,
+   "spbu_tanpa_pihak_lain": 45,
+   "tersewa": 91,
+   "pihak_lain": 23,
+   "pihak_lain_pct": 25.3,
+   "Perbankan & ATM": 16,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 3,
+   "Nitrogen & Perawatan": 3,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Gorontalo",
+   "spbu": 28,
+   "spbu_tanpa_pihak_lain": 18,
+   "tersewa": 50,
+   "pihak_lain": 22,
+   "pihak_lain_pct": 44.0,
+   "Perbankan & ATM": 12,
+   "F&B / Kuliner": 1,
+   "Minimarket & Ritel": 2,
+   "Nitrogen & Perawatan": 6,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 1,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Papua Barat",
+   "spbu": 15,
+   "spbu_tanpa_pihak_lain": 4,
+   "tersewa": 39,
+   "pihak_lain": 19,
+   "pihak_lain_pct": 48.7,
+   "Perbankan & ATM": 9,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 1,
+   "Nitrogen & Perawatan": 9,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Maluku Utara",
+   "spbu": 12,
+   "spbu_tanpa_pihak_lain": 4,
+   "tersewa": 35,
+   "pihak_lain": 15,
+   "pihak_lain_pct": 42.9,
+   "Perbankan & ATM": 7,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 0,
+   "Nitrogen & Perawatan": 7,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Papua Tengah",
+   "spbu": 9,
+   "spbu_tanpa_pihak_lain": 6,
+   "tersewa": 23,
+   "pihak_lain": 4,
+   "pihak_lain_pct": 17.4,
+   "Perbankan & ATM": 0,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 1,
+   "Nitrogen & Perawatan": 2,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 1
+  },
+  {
+   "provinsi": "Sulawesi Barat",
+   "spbu": 3,
+   "spbu_tanpa_pihak_lain": 0,
+   "tersewa": 4,
+   "pihak_lain": 3,
+   "pihak_lain_pct": 75.0,
+   "Perbankan & ATM": 0,
+   "F&B / Kuliner": 1,
+   "Minimarket & Ritel": 1,
+   "Nitrogen & Perawatan": 1,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Kalimantan Utara",
+   "spbu": 5,
+   "spbu_tanpa_pihak_lain": 4,
+   "tersewa": 5,
+   "pihak_lain": 1,
+   "pihak_lain_pct": 20.0,
+   "Perbankan & ATM": 1,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 0,
+   "Nitrogen & Perawatan": 0,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 0
+  },
+  {
+   "provinsi": "Papua Selatan",
+   "spbu": 1,
+   "spbu_tanpa_pihak_lain": 1,
+   "tersewa": 3,
+   "pihak_lain": 0,
+   "pihak_lain_pct": 0.0,
+   "Perbankan & ATM": 0,
+   "F&B / Kuliner": 0,
+   "Minimarket & Ritel": 0,
+   "Nitrogen & Perawatan": 0,
+   "Otomotif & Pameran": 0,
+   "Energi Baru (EV/PLTS)": 0,
+   "Logistik & Ekspedisi": 0,
+   "Jasa & lainnya": 0
+  }
+ ]
+}

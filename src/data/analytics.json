@@ -21,18 +21,19 @@
   "spbu": 6627,
   "spbu_dengan_lahan": 5837,
   "spbu_dengan_lahan_kosong": 2900,
-  "lahan": 33990,
-  "lahan_tersewa": 28073,
-  "lahan_tersedia": 5917,
+  "lahan": 33986,
+  "lahan_tersewa": 28070,
+  "lahan_tersedia": 5916,
+  "lahan_ganda_dibuang": 4,
   "okupansi_pct": 82.6,
   "kota": 455,
   "provinsi": 36,
   "harga_tahunan_median": 15000000.0,
-  "harga_per_m2_median": 2000000.0,
-  "lahan_dengan_harga": 22101,
-  "lahan_tanpa_harga_valid": 11889,
-  "pendapatan_idle_diketahui": 113189677374.0,
-  "pendapatan_idle_estimasi": 143414677374.0,
+  "harga_per_m2_median": 2000000,
+  "lahan_dengan_harga": 22098,
+  "lahan_tanpa_harga_valid": 11888,
+  "pendapatan_idle_diketahui": 113151677374.0,
+  "pendapatan_idle_estimasi": 143376677374.0,
   "lahan_tersedia_tanpa_harga": 2015,
   "area_sekitar_titik": 2725,
   "spbu_dengan_area_sekitar": 1197,
@@ -56,13 +57,13 @@
   {
    "provinsi": "Jawa Tengah",
    "spbu": 933,
-   "lahan": 6534,
-   "tersewa": 5526,
+   "lahan": 6532,
+   "tersewa": 5524,
    "tersedia": 1008,
    "okupansi_pct": 84.6,
    "pendapatan_idle": 13632634051.0,
    "harga_median": 11000000.0,
-   "harga_m2_median": 1500000.0,
+   "harga_m2_median": 1500000,
    "tersedia_besar": 83,
    "tersedia_luar": 130
   },
@@ -95,13 +96,13 @@
   {
    "provinsi": "Banten",
    "spbu": 286,
-   "lahan": 1591,
+   "lahan": 1590,
    "tersewa": 1321,
-   "tersedia": 270,
-   "okupansi_pct": 83.0,
-   "pendapatan_idle": 9952267128.0,
+   "tersedia": 269,
+   "okupansi_pct": 83.1,
+   "pendapatan_idle": 9914267128.0,
    "harga_median": 23000000.0,
-   "harga_m2_median": 3333333,
+   "harga_m2_median": 3333333.0,
    "tersedia_besar": 17,
    "tersedia_luar": 83
   },
@@ -316,13 +317,13 @@
   {
    "provinsi": "Bengkulu",
    "spbu": 50,
-   "lahan": 236,
-   "tersewa": 165,
+   "lahan": 235,
+   "tersewa": 164,
    "tersedia": 71,
-   "okupansi_pct": 69.9,
+   "okupansi_pct": 69.8,
    "pendapatan_idle": 1446098874.0,
-   "harga_median": 13200000.0,
-   "harga_m2_median": 1666667,
+   "harga_median": 13000000.0,
+   "harga_m2_median": 1666667.0,
    "tersedia_besar": 5,
    "tersedia_luar": 8
   },
@@ -704,10 +705,10 @@
    "kota": "Kabupaten Tangerang",
    "provinsi": "Banten",
    "spbu": 77,
-   "lahan": 340,
-   "tersedia": 57,
-   "okupansi_pct": 83.2,
-   "pendapatan_idle": 2270235553.0,
+   "lahan": 339,
+   "tersedia": 56,
+   "okupansi_pct": 83.5,
+   "pendapatan_idle": 2232235553.0,
    "harga_median": 22000000.0
   },
   {
@@ -894,7 +895,7 @@
    "kota": "Kab. Banyumas",
    "provinsi": "Jawa Tengah",
    "spbu": 36,
-   "lahan": 362,
+   "lahan": 361,
    "tersedia": 38,
    "okupansi_pct": 89.5,
    "pendapatan_idle": 561199999.0,
@@ -914,7 +915,7 @@
  "by_segment": [
   {
    "segmen": "LPG & Bright Gas",
-   "lahan": 6620,
+   "lahan": 6619,
    "share_pct": 19.5,
    "share_tersewa_pct": 23.6,
    "harga_median": 5000000.0,
@@ -933,7 +934,7 @@
   },
   {
    "segmen": "Kosong (Tersedia)",
-   "lahan": 5917,
+   "lahan": 5916,
    "share_pct": 17.4,
    "share_tersewa_pct": null,
    "harga_median": 15000000.0,
@@ -945,14 +946,14 @@
     "0.9": 50000000.0
    },
    "luas_median": 8.0,
-   "harga_m2_median": 1666667,
+   "harga_m2_median": 1666667.0,
    "luar_pct": 18.6,
    "daya_median": 2200.0,
-   "pendapatan_tahunan_diketahui": 113189677374.0
+   "pendapatan_tahunan_diketahui": 113151677374.0
   },
   {
    "segmen": "Perbankan & ATM",
-   "lahan": 5784,
+   "lahan": 5783,
    "share_pct": 17.0,
    "share_tersewa_pct": 20.6,
    "harga_median": 20000000.0,
@@ -964,14 +965,14 @@
     "0.9": 37000000.0
    },
    "luas_median": 4.0,
-   "harga_m2_median": 3931000.0,
+   "harga_m2_median": 3927000,
    "luar_pct": 2.6,
    "daya_median": 2200.0,
-   "pendapatan_tahunan_diketahui": 128391420079.0
+   "pendapatan_tahunan_diketahui": 128376420079.0
   },
   {
    "segmen": "Pelumas & Oli",
-   "lahan": 5599,
+   "lahan": 5598,
    "share_pct": 16.5,
    "share_tersewa_pct": 19.9,
    "harga_median": 12000000.0,
@@ -983,10 +984,10 @@
     "0.9": 31000000.0
    },
    "luas_median": 5.0,
-   "harga_m2_median": 2400000,
+   "harga_m2_median": 2400000.0,
    "luar_pct": 25.3,
    "daya_median": 1300.0,
-   "pendapatan_tahunan_diketahui": 64139178912.0
+   "pendapatan_tahunan_diketahui": 64138178912.0
   },
   {
    "segmen": "F&B / Kuliner",
@@ -1175,15 +1176,15 @@
   },
   {
    "provinsi": "Jawa Tengah",
-   "LPG & Bright Gas": 1503,
+   "LPG & Bright Gas": 1502,
    "Perbankan & ATM": 943,
-   "Pelumas & Oli": 1282,
+   "Pelumas & Oli": 1281,
    "F&B / Kuliner": 401,
    "Minimarket & Ritel": 560,
    "Tidak terklasifikasi": 106,
    "Nitrogen & Perawatan": 397,
    "Lainnya": 223,
-   "total": 5526
+   "total": 5524
   },
   {
    "provinsi": "Jawa Timur",
@@ -1319,12 +1320,12 @@
  "top_brands": [
   {
    "brand": "LPG Non PSO",
-   "lahan": 3978,
+   "lahan": 3977,
    "segmen": "LPG & Bright Gas"
   },
   {
    "brand": "Enduro Express",
-   "lahan": 2565,
+   "lahan": 2564,
    "segmen": "Pelumas & Oli"
   },
   {
@@ -1451,7 +1452,7 @@
    },
    {
     "bucket": "10–49 m²",
-    "lahan": 1552
+    "lahan": 1551
    },
    {
     "bucket": "50–199 m²",
@@ -1469,14 +1470,14 @@
   "by_posisi": [
    {
     "posisi": "Didalam Bangunan · Lantai 1",
-    "tersedia": 4681,
-    "total": 26969,
+    "tersedia": 4680,
+    "total": 26966,
     "okupansi_pct": 82.6
    },
    {
     "posisi": "Diluar Bangunan · Lantai 0",
     "tersedia": 1101,
-    "total": 6470,
+    "total": 6469,
     "okupansi_pct": 83.0
    },
    {
@@ -1503,7 +1504,7 @@
    },
    {
     "bucket": "2.200–5.499 W",
-    "lahan": 1185
+    "lahan": 1184
    },
    {
     "bucket": "5.500–21.999 W",
@@ -1521,11 +1522,11 @@
    },
    {
     "jumlah": "2",
-    "spbu": 686
+    "spbu": 687
    },
    {
     "jumlah": "3",
-    "spbu": 314
+    "spbu": 313
    },
    {
     "jumlah": "4",
@@ -1990,7 +1991,7 @@
    "0.1": 3600000.0,
    "0.25": 8000000.0,
    "0.5": 15000000.0,
-   "0.75": 25200000.0,
+   "0.75": 25100000.0,
    "0.9": 45000000.0
   },
   "histogram": [
@@ -2000,7 +2001,7 @@
    },
    {
     "bucket": "1–2,5",
-    "lahan": 1093
+    "lahan": 1092
    },
    {
     "bucket": "2,5–5",
@@ -2016,11 +2017,11 @@
    },
    {
     "bucket": "15–25",
-    "lahan": 4930
+    "lahan": 4929
    },
    {
     "bucket": "25–50",
-    "lahan": 4297
+    "lahan": 4296
    },
    {
     "bucket": "50–100",
@@ -2053,7 +2054,7 @@
    {
     "posisi": "Diluar Bangunan · Lantai 0",
     "harga_median": 12000000.0,
-    "harga_m2_median": 2333333.0
+    "harga_m2_median": 2333333
    },
    {
     "posisi": "Diluar Bangunan · Lantai 1",
@@ -2069,7 +2070,7 @@
   "periode": [
    {
     "periode": "Tahun",
-    "lahan": 31300
+    "lahan": 31296
    },
    {
     "periode": "Bulan",
@@ -2077,7 +2078,7 @@
    }
   ],
   "outlier_dikeluarkan": 225,
-  "tanpa_harga": 11664
+  "tanpa_harga": 11663
  },
  "facilities": {
   "coverage": [
@@ -2198,13 +2199,13 @@
    "id": "A1",
    "nama": "NFR Commercial Intelligence & Partnership Platform",
    "kategori": "Komersial",
-   "deskripsi": "Kampanye terarah untuk 5.917 lahan kosong: broker UMKM lokal, paket sewa jangka pendek, dan insentif 3 bulan pertama. Prioritas 2.900 SPBU yang punya lahan kosong, terutama 1.329 lahan di kota metropolitan.",
+   "deskripsi": "Kampanye terarah untuk 5.916 lahan kosong: broker UMKM lokal, paket sewa jangka pendek, dan insentif 3 bulan pertama. Prioritas 2.900 SPBU yang punya lahan kosong, terutama 1.329 lahan di kota metropolitan.",
    "bukti": [
-    "5.917 lahan kosong = potensi Rp 143,4 M/tahun (estimasi)",
+    "5.916 lahan kosong = potensi Rp 143,4 M/tahun (estimasi)",
     "2.900 SPBU punya minimal 1 lahan kosong",
     "Okupansi nasional 82,6%"
    ],
-   "addressable": 5917,
+   "addressable": 5916,
    "impact": 7.7,
    "effort": 2.1,
    "effort_rincian": {
@@ -2220,13 +2221,13 @@
    "id": "A2",
    "nama": "Standardisasi & dynamic pricing tarif sewa",
    "kategori": "Komersial",
-   "deskripsi": "11.889 lahan tidak punya harga valid di marketplace dan sebaran harga sangat lebar (P25 Rp 8,0 jt vs P75 Rp 25,2 jt). Bangun model tarif per m² berbasis segmen, kota, posisi, dan area sekitar.",
+   "deskripsi": "11.888 lahan tidak punya harga valid di marketplace dan sebaran harga sangat lebar (P25 Rp 8,0 jt vs P75 Rp 25,1 jt). Bangun model tarif per m² berbasis segmen, kota, posisi, dan area sekitar.",
    "bukti": [
-    "11.889 lahan tanpa harga valid",
+    "11.888 lahan tanpa harga valid",
     "Harga/m² median Rp 2,00 jt/tahun, variasi antarprovinsi besar",
     "225 harga outlier (salah input) ditemukan"
    ],
-   "addressable": 11889,
+   "addressable": 11888,
    "impact": 7.6,
    "effort": 2.1,
    "effort_rincian": {
@@ -2315,7 +2316,7 @@
    "bukti": [
     "1.101 lahan kosong di luar bangunan",
     "Energi baru baru 551 lahan (incl. PLTS) - jauh dari potensi",
-    "6.476 dari 6.477 lahan luar bangunan tidak mencantumkan daya listrik: kesiapan daya belum bisa dinilai dari data"
+    "6.475 dari 6.476 lahan luar bangunan tidak mencantumkan daya listrik: kesiapan daya belum bisa dinilai dari data"
    ],
    "addressable": 1101,
    "impact": 8.8,
@@ -2399,13 +2400,13 @@
    "id": "A10",
    "nama": "Konsolidasi galeri ATM → kiosk layanan digital",
    "kategori": "Transformasi",
-   "deskripsi": "Segmen perbankan 5.784 lahan berisiko turun karena tren cashless. Konversi bertahap ruang ATM menjadi kiosk layanan digital multi-bank/agen laku pandai + e-commerce pickup, menjaga pendapatan dari ruang yang sama.",
+   "deskripsi": "Segmen perbankan 5.783 lahan berisiko turun karena tren cashless. Konversi bertahap ruang ATM menjadi kiosk layanan digital multi-bank/agen laku pandai + e-commerce pickup, menjaga pendapatan dari ruang yang sama.",
    "bukti": [
-    "Perbankan & ATM 5.784 lahan (20,6% tersewa)",
+    "Perbankan & ATM 5.783 lahan (20,6% tersewa)",
     "Transaksi ATM nasional menurun - risiko churn tenant",
     "Ruang kecil, sudah ada daya & keamanan (CCTV)"
    ],
-   "addressable": 5784,
+   "addressable": 5783,
    "impact": 7.1,
    "effort": 6.6,
    "effort_rincian": {
