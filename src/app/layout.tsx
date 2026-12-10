@@ -20,7 +20,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+      {/* Ekstensi peramban (mis. Grammarly) menambah atribut data-* ke <body> sebelum React hidrasi. Hanya atribut
+          <body> ini yang diabaikan; ketidakcocokan di dalam halaman tetap dilaporkan. */}
+      <body className="min-h-full" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
