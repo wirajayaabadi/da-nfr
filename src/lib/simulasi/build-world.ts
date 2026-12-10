@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { buildCar } from '@/lib/station/build-station';
 import type { MeshKit, Vec3 } from '@/lib/station/helpers';
 import type { Materials } from '@/lib/station/materials';
+import type { BagianHidup } from './kehidupan';
 import { buildAvatar } from './player';
 import {
   APRON,
@@ -29,8 +30,14 @@ import {
   NITROGEN,
   OFFICE,
   PANEL_ROOM,
+  ANTREAN,
+  PARKIR_MOBIL,
+  PARKIR_MOTOR,
   PAVING,
+  PUMP_BAYS,
   PYLON_AT,
+  ZEBRA,
+  ZONA_KIOS,
   ROAD,
   ROTIO,
   SHED,
@@ -50,6 +57,11 @@ import {
   type Face,
   type Frame,
   type Rect,
+  DISPENSER,
+  DISPENSER_FACE,
+  DISPENSER_SIDE,
+  ISLAND_APAR_DX,
+  type FaceRect,
 } from './world';
 
 /**
@@ -119,6 +131,7 @@ function extraMaterials() {
     lamp: matte(0xfff6e0, 0.4, { emissive: 0xfff3d6, emissiveIntensity: 1.1 }),
     warm: matte(0xffe7bf, 0.5, { emissive: 0xffd9a0, emissiveIntensity: 0.45 }),
     screen: matte(0x16324f, 0.35, { emissive: 0x2a78d6, emissiveIntensity: 0.55 }),
+    extinguisher: matte(0xd7262e, 0.45),
   };
 }
 type Extra = ReturnType<typeof extraMaterials>;
@@ -134,6 +147,8 @@ interface Ctx {
   /** Material bersama logo resmi (diisi saat logo selesai dimuat). */
   logoMat: THREE.MeshStandardMaterial;
   logoHooks: Array<(logo: HTMLImageElement) => void>;
+  /** Bagian yang digerakkan kehidupan.ts: tajuk pohon, bendera, orang yang berdiri. */
+  hidup: BagianHidup;
 }
 
 /** Rintangan bagi pelanggan, ditulis dalam koordinat lokal bingkai aktif. */
@@ -365,6 +380,7 @@ function person(c: Ctx, x: number, z: number, rotY: number, shirt: number, opts:
   const hair = kit.blob(g, 0.155, [0, hip + 0.88, -0.03], M.hair);
   hair.scale.set(1, 0.7, 1);
   if (opts.solid !== false) collide(c, rectAt(x, z, 0.55, 0.55));
+  if (!opts.sit) c.hidup.orang.push(g);
   return g;
 }
 
@@ -475,6 +491,7 @@ function bigTree(c: Ctx, x: number, z: number, s: number) {
   crowns.forEach(([cx, cy, cz, r], i) => {
     const b = kit.blob(t, r, [cx, cy, cz], i % 2 ? mats.leafDark : mats.leaf, { cast: true });
     b.scale.y = 0.5;
+    c.hidup.tajuk.push({ o: b, amp: 0.07 });
   });
   collide(c, rectAt(x, z, 0.9 * s, 0.9 * s));
 }
@@ -493,6 +510,7 @@ function tallTree(c: Ctx, x: number, z: number, s = 1) {
   ].forEach(([r, y], i) => {
     const b = kit.blob(t, r, [0, y, 0], i % 2 ? mats.leaf : mats.leafDark, { cast: true });
     b.scale.y = 0.9;
+    c.hidup.tajuk.push({ o: b, amp: 0.011 * y });
   });
   collide(c, rectAt(x, z, 0.4, 0.4));
 }
@@ -517,24 +535,100 @@ function tiled(c: Ctx, base: THREE.Texture, rx: number, rz: number, color = 0xff
   return new THREE.MeshStandardMaterial({ color, roughness: rough, map: t });
 }
 
+/** Butiran halus acak, agar permukaan luas tidak tampak seperti plastik polos. */
+function butiran(ctx: CanvasRenderingContext2D, w: number, h: number, rnd: () => number, kuat: number) {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (rnd() - 0.5) * kuat;
+    d[i] += n;
+    d[i + 1] += n;
+    d[i + 2] += n;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/** Bercak lembut yang menyambung di tepi tekstur, sehingga pengulangannya tidak bergaris. */
+function bercak(ctx: CanvasRenderingContext2D, w: number, h: number, rnd: () => number, n: number, rMin: number, rMax: number, rgb: string, aMax: number) {
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * w;
+    const y = rnd() * h;
+    const r = rMin + rnd() * (rMax - rMin);
+    const a = aMax * (0.4 + rnd() * 0.6);
+    for (const ox of [-w, 0, w])
+      for (const oy of [-h, 0, h]) {
+        const cx = x + ox;
+        const cy = y + oy;
+        if (cx + r < 0 || cx - r > w || cy + r < 0 || cy - r > h) continue;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, `rgba(${rgb},${a})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      }
+  }
+}
+
+/** Tekstur permukaan berulang: warna dasar, bercak gelap dan pudar, lalu butiran. */
+function permukaan(kit: MeshKit, size: number, seed: number, dasar: string, gelap: [string, number], terang: [string, number], butir: number, lagi?: (ctx: CanvasRenderingContext2D, w: number, h: number, rnd: () => number) => void) {
+  const t = kit.canvasTexture(size, size, (ctx, w, h) => {
+    const rnd = seeded(seed);
+    ctx.fillStyle = dasar;
+    ctx.fillRect(0, 0, w, h);
+    lagi?.(ctx, w, h, rnd);
+    bercak(ctx, w, h, rnd, 24, w * 0.06, w * 0.2, gelap[0], gelap[1]);
+    bercak(ctx, w, h, rnd, 16, w * 0.05, w * 0.16, terang[0], terang[1]);
+    butiran(ctx, w, h, rnd, butir);
+  });
+  t.texture.wrapS = t.texture.wrapT = THREE.RepeatWrapping;
+  return t.texture;
+}
+
 function buildGround(c: Ctx) {
   const { kit, mats, M, root } = c;
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), M.grass);
+  // Rumput, aspal, dan tanah bertekstur halus. Kontras rumput rendah dan polanya lebar (23 m di padang luar)
+  // supaya pengulangannya tidak terbaca dari udara.
+  const rumput = permukaan(kit, 512, 31, '#7d9856', ['58,80,40', 0.13], ['166,178,104', 0.1], 22);
+  const aspal = permukaan(kit, 512, 23, '#5a5e64', ['22,23,26', 0.13], ['150,150,146', 0.07], 30);
+  const tanah = permukaan(kit, 512, 47, '#b09674', ['98,78,54', 0.2], ['214,196,164', 0.16], 22);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), tiled(c, rumput, 30.4, 30.4, 0xffffff, 0.97));
   grass.rotation.x = -Math.PI / 2;
   grass.position.y = -0.02;
   grass.receiveShadow = true;
   root.add(grass);
 
   // Beton pelataran berpetak 2 m dan paving blok.
-  const tiles = kit.canvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(120,112,100,0.22)';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(0, 0, w, h);
+  // Satu tekstur memuat 4 × 4 petak (8 m): tiap petak sedikit berbeda rona, dengan noda dan siar.
+  const PETAK = 4;
+  const beton = permukaan(kit, 1024, 11, '#d3d1ca', ['92,86,78', 0.085], ['255,253,246', 0.09], 15, (ctx, w, h, rnd) => {
+    const s = w / PETAK;
+    for (let i = 0; i < PETAK; i++)
+      for (let j = 0; j < PETAK; j++) {
+        const v = (rnd() - 0.5) * 0.11;
+        ctx.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(70,64,56,${-v})`;
+        ctx.fillRect(i * s, j * s, s, s);
+      }
+    ctx.lineCap = 'butt';
+    for (let k = 0; k <= PETAK; k++) {
+      ctx.strokeStyle = 'rgba(96,90,82,0.5)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(k * s, 0);
+      ctx.lineTo(k * s, h);
+      ctx.moveTo(0, k * s);
+      ctx.lineTo(w, k * s);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(k * s + 3, 0);
+      ctx.lineTo(k * s + 3, h);
+      ctx.moveTo(0, k * s + 3);
+      ctx.lineTo(w, k * s + 3);
+      ctx.stroke();
+    }
   });
-  tiles.texture.wrapS = tiles.texture.wrapT = THREE.RepeatWrapping;
-  for (const r of [APRON, ENTRY_LANE, EXIT_LANE]) slab(c, r, tiled(c, tiles.texture, (r.x1 - r.x0) / 2, (r.z1 - r.z0) / 2, 0xe4e3df), mats.concreteSide);
+  for (const r of [APRON, ENTRY_LANE, EXIT_LANE]) slab(c, r, tiled(c, beton, (r.x1 - r.x0) / (2 * PETAK), (r.z1 - r.z0) / (2 * PETAK), 0xffffff, 0.9), mats.concreteSide);
   const paving = kit.canvasTexture(256, 256, (ctx, w, h) => {
     ctx.fillStyle = '#b3aca1';
     ctx.fillRect(0, 0, w, h);
@@ -559,8 +653,9 @@ function buildGround(c: Ctx) {
   slab(c, PAVING, tiled(c, paving.texture, PAVING.x1 - PAVING.x0, PAVING.z1 - PAVING.z0, 0xffffff, 0.95), mats.concreteSide);
 
   // Tanah lahan belakang (Istana Kohinoor) dan petak taman sedikit lebih gelap.
-  slab(c, DIRT_LOT, M.dirt, M.dirt, 0.06);
-  kit.box(root, [LAWN.x1 - LAWN.x0, 0.02, LAWN.z1 - LAWN.z0], [(LAWN.x0 + LAWN.x1) / 2, -0.005, (LAWN.z0 + LAWN.z1) / 2], M.lawn, 0);
+  slab(c, DIRT_LOT, tiled(c, tanah, (DIRT_LOT.x1 - DIRT_LOT.x0) / 8, (DIRT_LOT.z1 - DIRT_LOT.z0) / 8, 0xffffff, 0.98), M.dirt, 0.06);
+  const lawnMat = Object.assign(tiled(c, rumput, (LAWN.x1 - LAWN.x0) / 10, (LAWN.z1 - LAWN.z0) / 10, 0xf2f6ea, 0.97), decalOffset);
+  kit.box(root, [LAWN.x1 - LAWN.x0, 0.02, LAWN.z1 - LAWN.z0], [(LAWN.x0 + LAWN.x1) / 2, -0.005, (LAWN.z0 + LAWN.z1) / 2], lawnMat, 0);
 
   // Kanstin hitam-putih di tepi taman dan jalur keluar, seperti di foto.
   const curbBase = kit.canvasTexture(128, 32, (ctx, w, h) => {
@@ -596,7 +691,7 @@ function buildGround(c: Ctx) {
   // Jl. Raya Jakarta–Bogor empat lajur.
   const roadD = ROAD.z1 - ROAD.z0;
   const mid = (ROAD.z0 + ROAD.z1) / 2;
-  kit.box(root, [ROAD.x1 - ROAD.x0, 0.1, roadD], [0, G - 0.05, mid], mats.asphalt, 0);
+  kit.box(root, [ROAD.x1 - ROAD.x0, 0.1, roadD], [0, G - 0.05, mid], tiled(c, aspal, (ROAD.x1 - ROAD.x0) / 6, roadD / 6, 0xffffff, 0.95), 0);
   for (const z of [(ROAD.lanes[0] + ROAD.lanes[1]) / 2, (ROAD.lanes[2] + ROAD.lanes[3]) / 2])
     for (let x = ROAD.x0 + 1; x < ROAD.x1; x += 5) kit.box(root, [2.4, 0.01, 0.13], [x, G + 0.005, z], mats.marking, 0);
   for (const z of [mid - 0.12, mid + 0.12, ROAD.z0 + 0.35, ROAD.z1 - 0.35]) kit.box(root, [ROAD.x1 - ROAD.x0, 0.01, 0.1], [0, G + 0.005, z], mats.marking, 0);
@@ -610,7 +705,7 @@ function buildGround(c: Ctx) {
     [EXIT_LANE.x1, ROAD.x1],
   ])
     kit.box(root, [b - a, SIDEWALK.height, swD], [(a + b) / 2, G + SIDEWALK.height / 2 - 0.02, swZ], mats.curb, 0.03);
-  for (const r of [ENTRY_LANE, EXIT_LANE]) kit.box(root, [r.x1 - r.x0, 0.1, swD], [(r.x0 + r.x1) / 2, G - 0.045, swZ], mats.asphalt, 0);
+  for (const r of [ENTRY_LANE, EXIT_LANE]) kit.box(root, [r.x1 - r.x0, 0.1, swD], [(r.x0 + r.x1) / 2, G - 0.045, swZ], tiled(c, aspal, (r.x1 - r.x0) / 6, swD / 6, 0xffffff, 0.95), 0);
   kit.box(root, [ROAD.x1 - ROAD.x0, SIDEWALK.height, 2.4], [0, G + SIDEWALK.height / 2 - 0.02, ROAD.z1 + 1.2], mats.curb, 0.03);
   const rnd = seeded(7);
   const shopColors = [0xd9cbb2, 0xc7d3dc, 0xe8e1d2, 0xd6b9a4, 0xb9c4b0, 0xe2d7c3];
@@ -690,6 +785,100 @@ function buildGround(c: Ctx) {
   flow(-38, -24, -Math.PI / 2);
   flow(3.5, -6, -Math.PI * 0.75);
   flow(3.5, 3, Math.PI);
+
+  // --- Tata letak tertata: zona kios, parkir bermarka, antrean, dan penyeberangan -------------
+  {
+    const r = ZONA_KIOS;
+    const w = r.x1 - r.x0;
+    const d = r.z1 - r.z0;
+    kit.box(root, [w, 0.05, d], [(r.x0 + r.x1) / 2, G + 0.012, (r.z0 + r.z1) / 2], Object.assign(tiled(c, paving.texture, w, d, 0xffffff, 0.95), decalOffset), 0);
+  }
+  // Di atas beton terang marka putih nyaris tak terlihat, jadi petak parkir dan antrean memakai kuning.
+  const garis = (x0: number, z0: number, x1: number, z1: number, tebal = 0.12, mat: THREE.Material = M.dash) => {
+    const alongX = Math.abs(x1 - x0) >= Math.abs(z1 - z0);
+    kit.box(root, alongX ? [Math.abs(x1 - x0), 0.01, tebal] : [tebal, 0.01, Math.abs(z1 - z0)], [(x0 + x1) / 2, G + 0.005, (z0 + z1) / 2], mat, 0);
+  };
+  for (const { r, n, sepanjang } of PARKIR_MOBIL) {
+    if (sepanjang === 'x') {
+      for (let i = 0; i <= n; i++) garis(r.x0 + ((r.x1 - r.x0) * i) / n, r.z0, r.x0 + ((r.x1 - r.x0) * i) / n, r.z1);
+      garis(r.x0, r.z0, r.x1, r.z0);
+    } else for (let i = 0; i <= n; i++) garis(r.x0, r.z0 + ((r.z1 - r.z0) * i) / n, r.x1, r.z0 + ((r.z1 - r.z0) * i) / n);
+  }
+  {
+    const { r, jarak, z0, jumlah } = PARKIR_MOTOR;
+    garis(r.x0, r.z0, r.x1, r.z0);
+    garis(r.x0, r.z1, r.x1, r.z1);
+    for (let i = 1; i < jumlah; i++) garis(r.x0 + 0.25, z0 + (i - 0.5) * jarak, r.x1, z0 + (i - 0.5) * jarak, 0.06);
+    const label = decalMat(
+      kit.canvasTexture(512, 96, (ctx, w, h) => {
+        ctx.fillStyle = '#e2a312';
+        ctx.font = kit.font(800, 62);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('PARKIR MOTOR', w / 2, h / 2 + 3);
+      }).texture,
+    );
+    // Dibaca dari lajur kendaraan (menghadap deretan tenant).
+    kit.decal(root, 3.6, 0.68, [r.x0 - 0.62, G + 0.004, (r.z0 + r.z1) / 2], label).rotation.z = -Math.PI / 2;
+  }
+  // Penyeberangan: alas cat gelap supaya garis putihnya kontras dengan beton.
+  kit.box(root, [ZEBRA.x1 - ZEBRA.x0 + 0.3, 0.008, ZEBRA.lebar + 0.3], [(ZEBRA.x0 + ZEBRA.x1) / 2 - 0.1, G, ZEBRA.z], matte(0x6b7077, 0.9), 0);
+  for (let x = ZEBRA.x0 + 0.25; x < ZEBRA.x1; x += 1) kit.box(root, [0.5, 0.012, ZEBRA.lebar], [x, G + 0.006, ZEBRA.z], mats.marking, 0);
+  for (const { z } of ISLAND_ROWS) garis(ANTREAN.x0, z, ANTREAN.x1, z);
+
+  // Bekas pakai: jejak ban memanjang di setiap lajur pompa dan noda oli di dekat dispenser.
+  const jejakTex = kit.canvasTexture(256, 64, (ctx, w, h) => {
+    // Dua jalur roda yang lembut; memudar di kedua ujung.
+    for (const y of [h * 0.27, h * 0.73]) {
+      const g = ctx.createLinearGradient(0, y - h * 0.16, 0, y + h * 0.16);
+      g.addColorStop(0, 'rgba(40,37,34,0)');
+      g.addColorStop(0.5, 'rgba(40,37,34,0.2)');
+      g.addColorStop(1, 'rgba(40,37,34,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, y - h * 0.16, w, h * 0.32);
+    }
+    ctx.globalCompositeOperation = 'destination-in';
+    const f = ctx.createLinearGradient(0, 0, w, 0);
+    f.addColorStop(0, 'rgba(0,0,0,0)');
+    f.addColorStop(0.3, 'rgba(0,0,0,1)');
+    f.addColorStop(0.7, 'rgba(0,0,0,1)');
+    f.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = f;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }).texture;
+  const nodaTex = [3, 9].map(
+    (seed) =>
+      kit.canvasTexture(256, 256, (ctx, w, h) => {
+        const rnd = seeded(seed);
+        for (let i = 0; i < 16; i++) {
+          const a = rnd() * Math.PI * 2;
+          const d = rnd() ** 1.6 * w * 0.3;
+          const r = w * (0.03 + rnd() * 0.12);
+          const x = w / 2 + Math.cos(a) * d;
+          const y = h / 2 + Math.sin(a) * d * 0.7;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(24,22,20,${0.1 + rnd() * 0.16})`);
+          g.addColorStop(0.6, 'rgba(24,22,20,0.04)');
+          g.addColorStop(1, 'rgba(24,22,20,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+        }
+      }).texture,
+  );
+  const bekas = (t: THREE.Texture) => new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  const jejak = bekas(jejakTex);
+  const noda = nodaTex.map(bekas);
+  const acak = seeded(19);
+  for (const { r } of PUMP_BAYS) {
+    const cx = (r.x0 + r.x1) / 2;
+    const cz = (r.z0 + r.z1) / 2;
+    kit.decal(root, r.x1 - r.x0 + 6, 1.9, [cx, G + 0.014, cz], jejak);
+    for (const s of [-1, 1]) {
+      const m = kit.decal(root, 1.5 + acak() * 1.1, 1.0 + acak() * 0.6, [cx + s * (1.2 + acak() * 1.2), G + 0.016, cz + (acak() - 0.5) * 0.5], noda[Math.floor(acak() * noda.length)]);
+      m.rotation.z = acak() * Math.PI;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------
@@ -702,6 +891,7 @@ function buildCanopy(c: Ctx) {
   const W = x1 - x0;
   const D = z1 - z0;
   const g = group(c.root, [(x0 + x1) / 2, G, (z0 + z1) / 2]);
+  g.name = 'kanopi';
   const cast = { cast: true };
   // Plafon 1 cm di bawah fasia agar sisi bawahnya tidak berkedip (z-fighting).
   kit.box(g, [W, 0.1, D], [0, Y + 0.04, 0], mats.canopyUnderside, 0, cast);
@@ -754,50 +944,228 @@ function headerMat(kit: MeshKit, no: number, products: string[]) {
   return new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6, emissive: 0xffffff, emissiveMap: texture, emissiveIntensity: 0.18 });
 }
 
-function buildIslands(c: Ctx) {
+/** Dispenser di dunia, untuk lapisan BrightAds (pemilihan, konfigurasi digital). */
+export interface DispenserRef {
+  /** Nomor pulau + A (sisi −x) / B (sisi +x), mis. "3B". */
+  id: string;
+  pulau: number;
+  /** Baris pulau dari depan (0) ke belakang (2). */
+  baris: number;
+  sisi: -1 | 1;
+  x: number;
+  z: number;
+  /** Tinggi atas pulau (alas dispenser). */
+  y: number;
+  /** Produk di dua nozzle (kiri, kanan pengamat di muka +z). */
+  grades: [string, string];
+  group: THREE.Group;
+}
+
+function buildIslands(c: Ctx): DispenserRef[] {
   const { kit, mats, M, root } = c;
   const { length: L, depth: Dp, height: h, xs } = ISLAND;
   const top = G + h;
   const colH = CANOPY.clearance - h;
   const cast = { cast: true };
+  const refs: DispenserRef[] = [];
 
-  ISLAND_ROWS.forEach((row) =>
+  ISLAND_ROWS.forEach((row, baris) =>
     xs.forEach((x, k) => {
       const z = row.z;
       for (const s of [-1, 1]) kit.box(root, [L + 1.2, 0.01, 2.1], [x, G + 0.006, z + s * (Dp / 2 + 1.1)], M.bay, 0);
       kit.box(root, [L, h, Dp], [x, G + h / 2, z], mats.island, 0.06, cast);
       kit.box(root, [L + 0.02, 0.07, Dp + 0.02], [x, top - 0.06, z], mats.red, 0.02);
       kit.box(root, [0.5, colH, 0.5], [x, top + colH / 2, z], M.navy, 0.04, cast);
-      for (const s of [-1, 1]) dispenser(c, x + s * 1.75, top, z);
+      const p = row.products;
+      for (const s of [-1, 1] as const) {
+        const grades: [string, string] = s < 0 ? [p[0], p[1]] : [p[1], p[2] ?? p[0]];
+        const dx = x + s * DISPENSER.offset;
+        const g = dispenser(c, dx, top, z, grades);
+        refs.push({ id: `${row.nos[k]}${s < 0 ? 'A' : 'B'}`, pulau: row.nos[k], baris, sisi: s, x: dx, z, y: top, grades, group: g });
+      }
       for (const end of [-1, 1]) {
         const bx = x + end * (L / 2 - 0.2);
         kit.cyl(root, 0.08, 0.7, [bx, top + 0.35, z], mats.white, { cast: true, segments: 12 });
         kit.cyl(root, 0.085, 0.16, [bx, top + 0.58, z], mats.red, { segments: 12 });
       }
-      // Papan nomor & produk di tiang, menghadap kendaraan yang datang dan pergi.
+      // APAR di setiap pulau, di antara dispenser kedua dan bollard.
+      const ax = x + ISLAND_APAR_DX;
+      kit.box(root, [0.34, 0.05, 0.34], [ax, top + 0.025, z], M.gray, 0.01);
+      kit.cyl(root, 0.12, 0.56, [ax, top + 0.33, z], M.extinguisher, { cast: true, segments: 14 });
+      kit.cyl(root, 0.05, 0.1, [ax, top + 0.66, z], mats.dark, { segments: 10 });
+      // Papan nomor & produk di tiang, menghadap kendaraan yang datang dan pergi. Kotak lampu menjepit
+      // tiang (lebih tebal dari tiang 0,5 m) sehingga kedua muka tulisan berada di luar tiang, tidak tertembus.
       const sg = group(root, [x, top + 3.1, z]);
-      kit.box(sg, [0.16, 0.9, 2.7], [0, 0, 0], mats.white, 0.03, cast);
+      const tebal = 0.62;
+      kit.box(sg, [tebal, 0.9, 2.7], [0, 0, 0], mats.white, 0.03, cast);
       const hm = headerMat(kit, row.nos[k], row.products);
-      panel(c, 2.6, 0.82, [0.085, 0, 0], hm, '+x', sg);
-      panel(c, 2.6, 0.82, [-0.085, 0, 0], hm, '-x', sg);
+      panel(c, 2.6, 0.82, [tebal / 2 + 0.005, 0, 0], hm, '+x', sg);
+      panel(c, 2.6, 0.82, [-tebal / 2 - 0.005, 0, 0], hm, '-x', sg);
       collide(c, rectAt(x, z, L, Dp));
     }),
   );
+  return refs;
 }
 
-function dispenser(c: Ctx, x: number, y: number, z: number) {
+const GRADE: Record<string, { short: string; color: string }> = {
+  'PERTAMAX TURBO 98': { short: 'TURBO 98', color: '#d7192b' },
+  'PERTAMAX 92': { short: 'PERTAMAX', color: '#1f5fbf' },
+  'PERTAMINA DEX': { short: 'DEX', color: '#2b2f36' },
+  DEXLITE: { short: 'DEXLITE', color: '#2f8f3a' },
+};
+
+/** Area detail di muka depan dispenser: v dari 0,42 sampai 1,60 m. */
+const FACE_V0 = 0.42;
+const FACE_V1 = 1.6;
+const faceMats = new WeakMap<MeshKit, Map<string, THREE.Material>>();
+const ventMats = new WeakMap<MeshKit, THREE.Material>();
+
+/**
+ * Detail muka depan dispenser yang harus tetap terlihat: indikator harga, label jenis BBM, segel tera
+ * dan label sertifikasi, instruksi keselamatan, pelat tombol darurat, dan pintu akses perawatan.
+ * Posisinya dari DISPENSER_FACE, sumber yang sama dengan uji tumpang-tindih BrightAds.
+ */
+function dispenserFaceMat(kit: MeshKit, grades: [string, string]) {
+  let cache = faceMats.get(kit);
+  if (!cache) faceMats.set(kit, (cache = new Map()));
+  const key = grades.join('|');
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const { width: W } = DISPENSER;
+  const CW = 384;
+  const CH = Math.round((CW * (FACE_V1 - FACE_V0)) / W);
+  const X = (u: number) => ((u + W / 2) / W) * CW;
+  const Y = (v: number) => ((FACE_V1 - v) / (FACE_V1 - FACE_V0)) * CH;
+  const box = (r: FaceRect) => [X(r.u0), Y(r.v1), X(r.u1) - X(r.u0), Y(r.v0) - Y(r.v1)] as const;
+  const { texture } = kit.canvasTexture(CW, CH, (ctx) => {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // Pintu akses perawatan.
+    const [ax, ay, aw, ah] = box(DISPENSER_FACE.akses[0]);
+    ctx.fillStyle = 'rgba(16,24,40,0.05)';
+    ctx.fillRect(ax, ay, aw, ah);
+    ctx.strokeStyle = '#aeb5bd';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(ax + 1.5, ay + 1.5, aw - 3, ah - 3);
+    ctx.fillStyle = '#8a929b';
+    for (const fx of [0.08, 0.92]) {
+      ctx.beginPath();
+      ctx.arc(ax + aw * fx, ay + 12, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.font = kit.font(700, 11);
+    ctx.fillText('AKSES SERVIS', ax + aw / 2, ay + ah - 12);
+    // Label jenis BBM di atas nozzle.
+    DISPENSER_FACE.jenis.forEach((r, i) => {
+      const g = GRADE[grades[i]] ?? { short: grades[i], color: '#475467' };
+      const [x, y, w, h] = box(r);
+      ctx.fillStyle = g.color;
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = kit.font(800, Math.min(24, (w / g.short.length) * 1.55));
+      ctx.fillText(g.short, x + w / 2, y + h / 2 + 1);
+    });
+    // Indikator harga per liter (angka tidak ditampilkan: harga berubah berkala).
+    {
+      const [x, y, w, h] = box(DISPENSER_FACE.harga[0]);
+      ctx.fillStyle = '#11161d';
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#ff6b5e';
+      ctx.font = kit.font(700, 20);
+      ctx.fillText('Rp/L  -.---', x + w / 2, y + h / 2 + 1);
+    }
+    // Segel tera dan label sertifikasi.
+    {
+      const [x, y, w, h] = box(DISPENSER_FACE.tera[0]);
+      ctx.fillStyle = '#c9a227';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + 22, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0b4fa0';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + 22, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x + 2, y + 48, w - 4, h - 50);
+      ctx.strokeStyle = '#8a929b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 2, y + 48, w - 4, h - 50);
+      ctx.fillStyle = '#101828';
+      ctx.font = kit.font(800, 11);
+      ctx.fillText('TERA', x + w / 2, y + 60);
+      for (let k = 0; k < 4; k++) ctx.fillRect(x + 10, y + 72 + k * 10, w - 20, 3);
+    }
+    // Instruksi keselamatan.
+    {
+      const [x, y, w, h] = box(DISPENSER_FACE.instruksi[0]);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#d7192b';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + 22, 13, 0, Math.PI * 2);
+      ctx.moveTo(x + w / 2 - 9, y + 13);
+      ctx.lineTo(x + w / 2 + 9, y + 31);
+      ctx.stroke();
+      ctx.fillStyle = '#101828';
+      ctx.font = kit.font(800, 9);
+      ctx.fillText('MATIKAN', x + w / 2, y + 46);
+      ctx.fillText('MESIN', x + w / 2, y + 57);
+    }
+    // Pelat tombol berhenti darurat (tombolnya silinder 3D di depannya).
+    {
+      const [x, y, w, h] = box(DISPENSER_FACE.esd[0]);
+      ctx.fillStyle = '#f2c200';
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#101828';
+      ctx.font = kit.font(800, 9);
+      ctx.fillText('DARURAT', x + w / 2, y + h - 7);
+    }
+    // Lubang untuk layar transaksi (panel layar terpisah di depannya).
+    const [lx, ly, lw, lh] = box(DISPENSER_FACE.layar[0]);
+    ctx.clearRect(lx, ly, lw, lh);
+  });
+  const mat = new THREE.MeshStandardMaterial({ map: texture, transparent: true, alphaTest: 0.5, roughness: 0.6 });
+  cache.set(key, mat);
+  return mat;
+}
+
+function ventilasiMat(kit: MeshKit) {
+  const hit = ventMats.get(kit);
+  if (hit) return hit;
+  const { texture } = kit.canvasTexture(128, 96, (ctx, w, h) => {
+    ctx.fillStyle = '#d5dade';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#3a4048';
+    for (let k = 0; k < 6; k++) ctx.fillRect(10, 10 + k * 13.5, w - 20, 6);
+  });
+  const mat = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.7 });
+  ventMats.set(kit, mat);
+  return mat;
+}
+
+function dispenser(c: Ctx, x: number, y: number, z: number, grades: [string, string]) {
   const { kit, mats, M } = c;
   const g = group(c.root, [x, y, z]);
-  const W = 0.95;
-  const H = 1.9;
-  const D = 0.55;
+  g.name = 'dispenser';
+  const { width: W, height: H, depth: D } = DISPENSER;
   kit.box(g, [W, H, D], [0, H / 2, 0], mats.white, 0.05, { cast: true });
   kit.box(g, [W + 0.02, 0.4, D + 0.02], [0, 0.2, 0], mats.green, 0.03);
   kit.box(g, [W + 0.02, 0.06, D + 0.02], [0, H - 0.3, 0], mats.blue, 0.01);
   kit.box(g, [W + 0.04, 0.26, D + 0.04], [0, H - 0.12, 0], mats.red, 0.04);
+  const detail = dispenserFaceMat(kit, grades);
+  const esd = DISPENSER_FACE.esd[0];
+  const vr = DISPENSER_SIDE.ventilasi[0];
   for (const side of [1, -1]) {
     const face: Face = side > 0 ? '+z' : '-z';
     panel(c, 0.5, 0.34, [0, 1.38, side * (D / 2 + 0.004)], M.screen, face, g);
+    panel(c, W, FACE_V1 - FACE_V0, [0, (FACE_V0 + FACE_V1) / 2, side * (D / 2 + 0.002)], detail, face, g);
+    // Tombol darurat di kanan pengamat (pada muka −z, kanan pengamat = −x).
+    const btn = kit.cyl(g, 0.034, 0.04, [(side * (esd.u0 + esd.u1)) / 2, (esd.v0 + esd.v1) / 2 + 0.01, side * (D / 2 + 0.02)], M.extinguisher, { segments: 14 });
+    btn.rotation.x = Math.PI / 2;
+    // Kisi ventilasi di bagian bawah muka samping.
+    panel(c, vr.u1 - vr.u0, vr.v1 - vr.v0, [side * (W / 2 + 0.013), (vr.v0 + vr.v1) / 2, 0], ventilasiMat(kit), side > 0 ? '+x' : '-x', g);
     for (const end of [-1, 1]) {
       const hx = end * 0.32;
       kit.box(g, [0.12, 0.18, 0.08], [hx, 0.95, side * (D / 2 + 0.03)], mats.dark, 0.015);
@@ -815,6 +1183,7 @@ function dispenser(c: Ctx, x: number, y: number, z: number) {
       );
     }
   }
+  return g;
 }
 
 function buildPylon(c: Ctx) {
@@ -1084,6 +1453,7 @@ function buildStore(c0: Ctx) {
   const geo = new THREE.ExtrudeGeometry(s, { depth: fasciaH, bevelEnabled: false, curveSegments: 16 });
   geo.rotateX(-Math.PI / 2);
   const roof = new THREE.Mesh(geo, mats.white);
+  roof.name = 'atap-bright-store';
   roof.position.y = G + glassTop;
   roof.castShadow = true;
   roof.receiveShadow = true;
@@ -1191,7 +1561,8 @@ function buildStore(c0: Ctx) {
   collide(c, rectAt(4.4, 0.4, 0.7, 0.5));
   kit.cyl(c.root, 0.28, 0.9, [-4.0, G + 0.45, 0.45], M.mustard, { segments: 12, cast: true });
   collide(c, rectAt(-4.0, 0.45, 0.6, 0.6));
-  [mats.dark, mats.red, M.navy, mats.dark].forEach((m, i) => motorbike(c, -2.0 + i * 0.95 + (i > 1 ? 3.2 : 0), 1.9, Math.PI / 2 + (i % 2 ? 0.08 : -0.06), m));
+  // Motor pelanggan di petak parkir bermarka (PARKIR_MOTOR), tidak lagi di depan pintu.
+  [mats.dark, mats.red, M.navy, mats.dark].forEach((m, i) => motorbike(c, PARKIR_MOTOR.z0 + i * PARKIR_MOTOR.jarak - STORE.at[1], 1.9, Math.PI / 2 + (i % 2 ? 0.05 : -0.04), m));
 }
 
 function buildKopken(c0: Ctx) {
@@ -1220,7 +1591,7 @@ function buildKopken(c0: Ctx) {
   collide(c, rect(-W / 2, -D, W / 2, 0));
   kit.cyl(c.root, 0.28, 0.9, [-1.0, G + 0.45, 0.5], M.mustard, { segments: 12, cast: true });
   collide(c, rectAt(-1.0, 0.5, 0.6, 0.6));
-  [mats.dark, M.navy, mats.red].forEach((m, i) => motorbike(c, -3.2 + i * 0.95, 1.9, Math.PI / 2, m));
+  [mats.dark, M.navy, mats.red].forEach((m, i) => motorbike(c, PARKIR_MOTOR.z0 + (i + 4) * PARKIR_MOTOR.jarak - KOPKEN.at[1], 1.9, Math.PI / 2, m));
 }
 
 function buildPanelRoom(c0: Ctx) {
@@ -1352,7 +1723,13 @@ function buildExitDecor(c: Ctx) {
       }
     });
     const m = new THREE.MeshStandardMaterial({ map: flag.texture, side: THREE.DoubleSide, roughness: 0.8 });
-    kit.panel(c.root, 1.5, 1.0, [x, G + 8.3, z + 0.78], m).rotation.y = Math.PI / 2;
+    // Kain bersegmen (geometri sendiri per bendera) supaya bisa berkibar; sisi tiang di x lokal +0,75.
+    const kain = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0, 14, 4), m);
+    kain.position.set(x, G + 8.3, z + 0.78);
+    kain.rotation.y = Math.PI / 2;
+    kain.castShadow = true;
+    c.root.add(kain);
+    c.hidup.bendera.push(kain);
     collide(c, rectAt(x, z, 0.3, 0.3));
   });
   // Tiang angin & air radiator dan papan titik kumpul.
@@ -1475,7 +1852,7 @@ function buildRotio(c0: Ctx) {
   collide(c, rect(-W / 2 - 0.15, -D - 0.15, W / 2 + 0.15, 0));
 }
 
-function buildLahanKosong(c: Ctx) {
+function buildLahanKosong(c: Ctx): THREE.Group {
   const { kit, mats, M, root } = c;
   const { x0, x1, z0, z1 } = LAHAN_KOSONG;
   const cx = (x0 + x1) / 2;
@@ -1490,11 +1867,15 @@ function buildLahanKosong(c: Ctx) {
       kit.cyl(root, 0.05, 0.7, [x, G + 0.35, z], M.woodDark, { segments: 6 });
       kit.cyl(root, 0.06, 0.12, [x, G + 0.72, z], M.dash, { segments: 6 });
     }
-  // Papan "lahan tersedia" menghadap jalur keluar.
+  // Papan "lahan tersedia" menghadap jalur keluar. Papan dan garis bayangan kios satu grup,
+  // agar bisa diturunkan saat gerai baru berdiri (video simulasi).
+  const papan = new THREE.Group();
+  papan.name = 'lahan-tersedia-papan';
+  root.add(papan);
   const sx = x1 - 0.5;
-  for (const z of [cz - 1.1, cz + 1.1]) kit.box(root, [0.1, 2.4, 0.1], [sx, G + 1.2, z], mats.steel, 0, { cast: true });
-  kit.box(root, [0.08, 1.2, 2.6], [sx, G + 1.85, cz], mats.white, 0.02, { cast: true });
-  sign(c, 2.5, 1.1, [sx + 0.045, G + 1.85, cz], '+x', 'LAHAN TERSEDIA', { bg: '#ffffff', fg: '#0d2b4d', sub: 'Untuk mitra NFR berikutnya', subFg: '#d0142b', stripes: true });
+  for (const z of [cz - 1.1, cz + 1.1]) kit.box(papan, [0.1, 2.4, 0.1], [sx, G + 1.2, z], mats.steel, 0, { cast: true });
+  kit.box(papan, [0.08, 1.2, 2.6], [sx, G + 1.85, cz], mats.white, 0.02, { cast: true });
+  sign(c, 2.5, 1.1, [sx + 0.045, G + 1.85, cz], '+x', 'LAHAN TERSEDIA', { bg: '#ffffff', fg: '#0d2b4d', sub: 'Untuk mitra NFR berikutnya', subFg: '#d0142b', stripes: true }, papan);
   collide(c, rectAt(sx, cz, 0.3, 2.6));
   // Garis bayangan kios yang bisa berdiri di sini.
   const ghostMat = new THREE.LineDashedMaterial({ color: 0x006cb8, dashSize: 0.35, gapSize: 0.22 });
@@ -1506,8 +1887,95 @@ function buildLahanKosong(c: Ctx) {
     const lines = new THREE.LineSegments(geo, ghostMat);
     lines.computeLineDistances();
     lines.position.set(x, G + h / 2, cz);
-    root.add(lines);
+    papan.add(lines);
   }
+  return papan;
+}
+
+// ---------------------------------------------------------------------------------------
+// Gerai mitra baru di lahan OU-012 (hanya untuk video simulasi BrightMatch; tersembunyi di simulasi biasa)
+// ---------------------------------------------------------------------------------------
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const span = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const easeBack = (t: number) => {
+  const k = 1.70158;
+  return 1 + (k + 1) * (t - 1) ** 3 + k * (t - 1) ** 2;
+};
+
+/**
+ * Kios kopi & roti fiktif (5,2 × 2,5 m) di petak LAHAN_KOSONG, menghadap pulau pompa (−z).
+ * `set(p)` 0..1: papan "lahan tersedia" turun, badan kios naik, papan nama muncul, lalu lampu dan pengunjung.
+ */
+function buildGeraiBaru(c0: Ctx, papan: THREE.Group) {
+  const { x0, x1, z0, z1 } = LAHAN_KOSONG;
+  const root = group(c0.root, [(x0 + x1) / 2 + 0.2, 0, (z0 + z1) / 2], 0);
+  root.name = 'gerai-baru-ou-012';
+  root.visible = false;
+  const c: Ctx = { ...c0, root, frame: null, colliders: [] };
+  const { kit, mats, M } = c;
+  const cast = { cast: true };
+  const green = matte(0x1f5e45, 0.6);
+  const cream = matte(0xf4ead8, 0.75);
+  const W = 5.2;
+  const D = 2.5;
+  const H = 2.6;
+  const front = -D / 2;
+
+  // Badan kios: dinding belakang dan samping, atap, meja layan, isi dapur.
+  const body = group(root, [0, G, 0]);
+  kit.box(body, [W + 0.2, 0.18, D + 0.2], [0, 0.09, 0], mats.white, 0.02, cast);
+  kit.box(body, [W, H, 0.14], [0, 0.18 + H / 2, D / 2 - 0.07], cream, 0.02, cast);
+  for (const s of [-1, 1]) kit.box(body, [0.16, H, D], [s * (W / 2 - 0.08), 0.18 + H / 2, 0], green, 0.02, cast);
+  kit.box(body, [W, 0.5, 0.16], [0, 0.18 + H - 0.25, front + 0.08], green, 0.02, cast);
+  kit.box(body, [W + 0.2, 0.14, D + 0.3], [0, 0.18 + H + 0.07, 0], mats.white, 0.02, cast);
+  kit.box(body, [W - 0.32, 1.05, 0.5], [0, 0.18 + 0.52, front + 0.3], M.wood, 0.02, cast);
+  kit.box(body, [W - 0.2, 0.05, 0.62], [0, 0.18 + 1.07, front + 0.3], mats.white, 0.01);
+  kit.box(body, [1.0, 0.5, 0.45], [-1.4, 0.18 + 1.35, front + 0.3], mats.steel, 0.03); // mesin kopi
+  kit.box(body, [1.4, 0.55, 0.45], [1.1, 0.18 + 1.37, front + 0.3], M.warm, 0.03); // etalase roti
+  for (const x of [-1.5, 0, 1.5]) kit.box(body, [1.2, 0.55, 0.04], [x, 0.18 + 2.0, D / 2 - 0.16], M.screen, 0.01);
+  kit.box(body, [0.8, 1.6, 0.55], [2.0, 0.18 + 0.8, D / 2 - 0.4], mats.steel, 0.04);
+  person({ ...c, root: body }, -0.3, 0.45, Math.PI, 3, { solid: false, y: 0.18 });
+
+  // Papan nama dan kanopi kain: muncul sesudah badan kios berdiri.
+  const top = group(root, [0, G + 0.18 + H, front]);
+  const awning = kit.box(top, [W + 0.4, 0.05, 1.1], [0, -0.55, -0.45], green, 0, cast);
+  awning.rotation.x = 0.22;
+  kit.box(top, [3.9, 0.9, 0.3], [0, 0.6, 0.25], mats.white, 0.03, cast);
+  const name = sign(c, 3.8, 0.82, [0, 0.6, 0.095], '-z', 'KOPI · ROTI', { bg: '#1f5e45', fg: '#ffffff', sub: 'Gerai mitra baru', subFg: '#f4ead8', glow: 0 }, top);
+  const side = sign(c, 2.0, 0.55, [W / 2 + 0.01, -0.35, D / 2], '+x', 'KOPI · ROTI', { bg: '#1f5e45', fg: '#ffffff', glow: 0 }, top);
+  const glowMats = [name.material, side.material] as THREE.MeshStandardMaterial[];
+  for (const m of glowMats) m.userData.dinamis = true;
+
+  // Pelengkap: papan menu berdiri, dua meja tinggi, pengunjung.
+  const extras = group(root, [0, 0, 0]);
+  kit.box(extras, [0.65, 0.95, 0.05], [-W / 2 + 0.2, G + 0.6, front - 0.9], M.screen, 0.02, cast);
+  for (const x of [-0.9, 1.3]) {
+    kit.cyl(extras, 0.04, 1.05, [x, G + 0.52, front - 1.35], mats.steel, { segments: 8 });
+    kit.cyl(extras, 0.32, 0.04, [x, G + 1.06, front - 1.35], mats.white, { segments: 18 });
+  }
+  const ce: Ctx = { ...c, root: extras };
+  person(ce, 0.5, front - 0.75, 0, 1, { solid: false });
+  person(ce, -0.9, front - 1.75, Math.PI * 0.15, 5, { solid: false });
+  person(ce, 1.65, front - 1.7, -Math.PI * 0.35, 2, { solid: false, dark: true });
+
+  const set = (p: number) => {
+    const down = span(p, 0, 0.14);
+    papan.visible = down < 1;
+    papan.scale.set(1, Math.max(0.001, 1 - easeOut(down)), 1);
+    root.visible = p > 0.1;
+    body.scale.set(1, Math.max(0.001, easeOut(span(p, 0.1, 0.55))), 1);
+    const pop = span(p, 0.5, 0.75);
+    top.visible = pop > 0;
+    top.scale.setScalar(Math.max(0.001, easeBack(pop)));
+    for (const m of glowMats) m.emissiveIntensity = 0.55 * span(p, 0.75, 0.9);
+    const e = span(p, 0.8, 0.95);
+    extras.visible = e > 0;
+    extras.scale.setScalar(Math.max(0.001, easeOut(e)));
+  };
+  set(0);
+  return { set, materials: [green, cream, ...glowMats] };
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1567,7 +2035,8 @@ function buildShed(c0: Ctx) {
 
 function buildRoadCars(c: Ctx): RoadCar[] {
   const specs: Array<{ color: number; lane: number; speed: number; start: number }> = [
-    { color: 0x3b8fd9, lane: 0, speed: 9, start: 20 },
+    // Lajur tepi (0) dipakai mobil pelanggan yang masuk dan keluar SPBU (kehidupan.ts).
+    { color: 0x3b8fd9, lane: 3, speed: 10.5, start: 20 },
     { color: 0xd8dde3, lane: 1, speed: 12, start: 0 },
     { color: 0x2b2f36, lane: 1, speed: 11, start: 140 },
     { color: 0x3b8fd9, lane: 2, speed: 9.5, start: 60 },
@@ -1589,11 +2058,15 @@ export function buildWorld(kit: MeshKit, mats: Materials) {
   root.name = 'spbu-31-137-01';
   const M = extraMaterials();
   const logoMat = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: 0.05, roughness: 0.7, visible: false });
-  const c: Ctx = { kit, mats, M, root, frame: null, colliders: [], logoMat, logoHooks: [] };
+  const c: Ctx = { kit, mats, M, root, frame: null, colliders: [], logoMat, logoHooks: [], hidup: { tajuk: [], bendera: [], orang: [] } };
+  // Palet simulasi: hijau daun diredam (lebih zaitun, tidak menyala) supaya merah Pertamina jadi aksen.
+  // Hanya salinan material milik adegan ini yang diubah; palet bersama di lib/station tetap.
+  mats.leaf.color.set(0x6f9442);
+  mats.leafDark.color.set(0x55793a);
 
   buildGround(c);
   buildCanopy(c);
-  buildIslands(c);
+  const dispensers = buildIslands(c);
   buildPylon(c);
   buildOffice(c);
   buildBengkel(c);
@@ -1607,7 +2080,8 @@ export function buildWorld(kit: MeshKit, mats: Materials) {
   buildGrab(c);
   buildNitrogen(c);
   buildRotio(c);
-  buildLahanKosong(c);
+  const papanLahan = buildLahanKosong(c);
+  const geraiBaru = buildGeraiBaru(c, papanLahan);
   buildToilet(c);
   buildShed(c);
 
@@ -1627,15 +2101,14 @@ export function buildWorld(kit: MeshKit, mats: Materials) {
   person(c, -11.2, -4.62, Math.PI * 0.85, 0, { y: G + ISLAND.height });
   person(c, -24.0, -9.0, Math.PI * 0.1, 0);
   person(c, -13.0, -15.9, Math.PI, 0);
-  car(c, -25.5, -6.9, 0, 0xd8dde3);
-  car(c, -14.5, -11.9, 0, 0x2b2f36);
+  // Mobil pelanggan di lajur pompa kini bergerak (masuk, antre, mengisi, keluar): lihat kehidupan.ts.
   truck(c, TRUCK_AT[0], TRUCK_AT[1]);
   car(c, (NITRO_BAY.x0 + NITRO_BAY.x1) / 2, (NITRO_BAY.z0 + NITRO_BAY.z1) / 2, -Math.PI / 2, 0xc8202c);
   kit.box(root, [NITRO_BAY.x1 - NITRO_BAY.x0, 0.01, NITRO_BAY.z1 - NITRO_BAY.z0], [(NITRO_BAY.x0 + NITRO_BAY.x1) / 2, G + 0.006, (NITRO_BAY.z0 + NITRO_BAY.z1) / 2], M.bay, 0);
-  car(c, 6.2, -32.4, 0, 0xcfd4da);
+  car(c, 6.2, -31.9, 0, 0xcfd4da);
   car(c, -3.6, -38.4, Math.PI / 2, 0xeef1f4);
-  car(c, -40, -33, Math.PI / 2, 0xd8dde3);
-  motorbike(c, -38.6, -38, 0.2, mats.dark);
+  car(c, -40, -38.3, Math.PI / 2, 0xd8dde3);
+  motorbike(c, -37.4, -38.2, Math.PI / 2, mats.dark);
 
   for (const { at, scale } of BIG_TREES) bigTree(c, at[0], at[1], scale);
   TALL_TREES.forEach(([x, z], i) => tallTree(c, x, z, 0.9 + (i % 3) * 0.12));
@@ -1646,8 +2119,12 @@ export function buildWorld(kit: MeshKit, mats: Materials) {
     root,
     roadCars,
     actors: { mobil, motor, avatar },
+    dispensers,
+    /** Gerai mitra baru di OU-012 untuk video simulasi: `set(0)` lahan kosong, `set(1)` gerai beroperasi. */
+    geraiBaru: geraiBaru.set,
     colliders: c.colliders,
-    materials: [...Object.values(M).flat(), logoMat] as THREE.Material[],
+    hidup: c.hidup,
+    materials: [...Object.values(M).flat(), logoMat, ...geraiBaru.materials] as THREE.Material[],
     applyLogo: (logo: HTMLImageElement) => {
       const tex = kit.track(new THREE.Texture(logo));
       tex.colorSpace = THREE.SRGBColorSpace;

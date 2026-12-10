@@ -5,10 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import StationFallback from '@/components/station/StationFallback';
 import { site } from '@/config/site';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { ADS_AWAL, type BrightAdsView } from '@/lib/simulasi/brightads';
 import type { DriveState, SimSceneController } from '@/lib/simulasi/scene';
 import type { SimulasiSumber, Stop, StopId } from '@/lib/simulasi/types';
 import { PLAYER_START, VEHICLES } from '@/lib/simulasi/world';
 import { DASHBOARD_HOME } from '@/lib/routes';
+import BrightAdsPanel from './BrightAdsPanel';
 import DriveHud from './DriveHud';
 import Joystick from './Joystick';
 import MiniMap, { createPoseStore } from './MiniMap';
@@ -16,12 +18,13 @@ import RefuelPanel from './RefuelPanel';
 import TenantCard from './TenantCard';
 
 type Status = 'loading' | 'ready' | 'error';
-type Phase = 'intro' | 'walk' | 'tour';
+type Phase = 'intro' | 'walk' | 'tour' | 'iklan';
 type Action = 'isi' | 'tenant' | 'kendaraan' | 'naik-mobil' | 'naik-motor';
 
 const MODES = [
   ['tour', 'Tur terpandu', 'Tur'],
   ['walk', 'Jelajah bebas', 'Bebas'],
+  ['iklan', 'BrightAds', 'Iklan'],
 ] as const;
 
 const NO_DRIVE: DriveState = { riding: null, canBoard: [], pump: null, moving: false, fuel: 0 };
@@ -66,6 +69,8 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
   const [fullscreen, setFullscreen] = useState(false);
   const [drive, setDrive] = useState<DriveState>(NO_DRIVE);
   const [refuel, setRefuel] = useState<{ pulau: number; products: string[]; fuel: number } | null>(null);
+  const [ads, setAds] = useState<BrightAdsView>(ADS_AWAL);
+  const updateAds = useCallback((patch: Partial<BrightAdsView>) => setAds((a) => ({ ...a, ...patch })), []);
   const poseStore = useMemo(() => createPoseStore({ x: PLAYER_START.at[0], z: PLAYER_START.at[1], yaw: PLAYER_START.yaw }), []);
 
   const byId = useMemo(() => new Map(stops.map((s) => [s.id, s])), [stops]);
@@ -98,6 +103,15 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
     },
     [goStep],
   );
+
+  const startAds = useCallback(() => {
+    setPhase('iklan');
+    setOpenId(null);
+    setDirOpen(false);
+    setRefuel(null);
+    setAds((a) => ({ ...a, iklan: true, dipilih: null }));
+    controllerRef.current?.setMode('iklan');
+  }, []);
 
   const startWalk = useCallback(() => {
     setPhase('walk');
@@ -163,6 +177,7 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
           onSelect: (id) => visitRef.current(id),
           onArrive: () => {},
           onDrive: (state) => !cancelled && setDrive(state),
+          onPickDispenser: (id) => !cancelled && setAds((a) => ({ ...a, dipilih: id })),
         });
         controllerRef.current = controller;
       } catch (error) {
@@ -208,7 +223,12 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
     controllerRef.current?.setLocked(refuel !== null);
   }, [refuel]);
 
-  const panelOpen = (Boolean(openId) || refuel !== null) && phase !== 'intro';
+  // Lapisan BrightAds: aktif (HSSE, pemilihan) hanya di mode BrightAds; iklan tetap tampil di mode lain bila dinyalakan.
+  useEffect(() => {
+    if (status === 'ready') controllerRef.current?.setBrightAds({ ...ads, aktif: phase === 'iklan' });
+  }, [ads, phase, status]);
+
+  const panelOpen = (Boolean(openId) || refuel !== null || phase === 'iklan') && phase !== 'intro';
   useEffect(() => {
     controllerRef.current?.setHighlight(openId);
     controllerRef.current?.setPanelOpen(panelOpen);
@@ -222,6 +242,7 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'Escape') {
         if (dirOpen) setDirOpen(false);
+        else if (phase === 'iklan') setAds((a) => ({ ...a, dipilih: null }));
         else if (refuel) setRefuel(null);
         else if (phase === 'walk') setOpenId(null);
         return;
@@ -342,6 +363,7 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
                 onClick={() => {
                   if (phase === key) return;
                   if (key === 'tour') startTour(0);
+                  else if (key === 'iklan') startAds();
                   else startWalk();
                 }}
                 className={`min-h-9 rounded-full px-3 text-xs font-semibold sm:px-3.5 sm:text-sm ${phase === key ? 'bg-[#101828] text-white' : 'text-muted hover:text-[#101828]'}`}
@@ -433,6 +455,14 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
                 Jelajahi sendiri
               </button>
             </div>
+            <button
+              type="button"
+              disabled={!ready}
+              onClick={startAds}
+              className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-brand-blue ring-1 ring-brand-blue/30 hover:bg-brand-blue-soft disabled:cursor-wait disabled:opacity-60"
+            >
+              Konsep BrightAds: iklan di dispenser BBM
+            </button>
             <ul className="mt-5 grid gap-1.5 text-sm text-muted sm:grid-cols-2">
               {coarse ? (
                 <>
@@ -469,6 +499,13 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
       {openStop && phase !== 'intro' && (
         <div className="pointer-events-none absolute inset-x-2 bottom-2 flex max-h-[58vh] flex-col sm:inset-x-auto sm:top-20 sm:right-4 sm:bottom-4 sm:max-h-none sm:w-[400px]">
           <TenantCard key={openStop.id} stop={openStop} tour={tour} onClose={() => setOpenId(null)} />
+        </div>
+      )}
+
+      {/* Panel BrightAds: panel kanan di layar lebar, lembar bawah di ponsel */}
+      {phase === 'iklan' && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex max-h-[56vh] flex-col sm:inset-x-auto sm:top-20 sm:right-4 sm:bottom-4 sm:max-h-none sm:w-[400px]">
+          <BrightAdsPanel view={ads} onChange={updateAds} onClose={startWalk} />
         </div>
       )}
 
@@ -520,6 +557,11 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
       {/* Peta mini & bantuan kontrol */}
       {phase !== 'intro' && ready && (
         <div className="pointer-events-none absolute bottom-4 left-4 hidden w-64 flex-col gap-2 sm:flex">
+          {!coarse && phase === 'iklan' && (
+            <p className="rounded-xl bg-white/85 px-3 py-2 text-xs leading-relaxed text-muted backdrop-blur">
+              Klik dispenser untuk memilih · seret memutar kamera · roda tetikus zoom · <Kbd>Esc</Kbd> kembali ke tampak pulau pompa
+            </p>
+          )}
           {!coarse && phase === 'walk' && !openStop && !refuel && (
             <p className="rounded-xl bg-white/85 px-3 py-2 text-xs leading-relaxed text-muted backdrop-blur">
               {drive.riding ? (
@@ -528,7 +570,7 @@ export default function SimulasiSpbu({ stops, sumber }: Props) {
                 </>
               ) : (
                 <>
-                  <Kbd>WASD</Kbd> jalan · <Kbd>Shift</Kbd> lari · seret memutar kamera · <Kbd>F</Kbd> naik kendaraan · klik penanda merah untuk menuju
+                  <Kbd>W</Kbd>/<Kbd>S</Kbd> maju-mundur · <Kbd>A</Kbd>/<Kbd>D</Kbd> belok · <Kbd>Shift</Kbd> lari · seret melihat sekeliling · <Kbd>F</Kbd> naik kendaraan · klik penanda merah untuk menuju
                 </>
               )}
             </p>

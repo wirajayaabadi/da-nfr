@@ -15,6 +15,7 @@ export const DASHBOARD_PAGES = [
   { href: "/kajian", label: "Kajian alternatif" },
   { href: "/ekonomi", label: "Dampak ekonomi" },
   { href: "/simulasi", label: "Simulasi SPBU 3D" },
+  { href: "/simulasi/iklan", label: "Peta penempatan iklan" },
   { href: "/presentasi", label: "Presentasi deck" },
   { href: "/metodologi", label: "Metodologi & data" },
 ] as const;

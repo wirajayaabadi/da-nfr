@@ -262,10 +262,11 @@ function MateriCtas(props: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div {...props} className="alp-cover-cta alp-cover-cta--materi">
       {site.hero.materi.map((m) => (
-        <Link key={m.href} href={m.href} className="alp-btn alp-btn--ghost pointer-events-auto">
+        // <a> biasa: deck presentasi adalah HTML statis (bukan rute App Router), simulasi tampil layar penuh.
+        <a key={m.href} href={m.href} className="alp-btn alp-btn--ghost pointer-events-auto">
           {m.icon === 'deck' ? <DeckIcon /> : <CubeIcon />}
           {m.label}
-        </Link>
+        </a>
       ))}
     </div>
   );

@@ -30,7 +30,7 @@ export const site = {
     /** Tombol utama: menuju dasbor hasil analisis NFR. */
     ctaAnalysis: 'Lihat Hasil Analisis',
     analysisHref: '/ringkasan',
-    /** Baris tombol kedua: materi presentasi (keduanya butuh akun tim NFR). */
+    /** Baris tombol kedua: materi presentasi (presentasi terbuka untuk umum; simulasi 3D butuh akun tim NFR). */
     materi: [
       { label: 'Presentasi', href: '/presentasi', icon: 'deck' },
       { label: 'Simulasi 3D', href: '/simulasi', icon: 'cube' },

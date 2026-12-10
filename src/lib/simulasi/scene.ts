@@ -1,10 +1,19 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { MeshKit } from '@/lib/station/helpers';
 import { createMaterials } from '@/lib/station/materials';
 import { buildWorld } from './build-world';
+import { DISPENSER_BY_ID, type BrightAdsView } from './brightads';
+import { buildKehidupan } from './kehidupan';
+import { buildBrightAdsLayer } from './brightads-layer';
 import { inRect, inVehicle, vehiclePoints } from './player';
 import {
+  CANOPY,
   DRIVE_BOUNDS,
   EYE,
   GROUND,
@@ -21,10 +30,11 @@ import {
   type VehicleKind,
   type VehicleSpec,
   type View,
+  type XZ,
 } from './world';
 import type { StopId } from './types';
 
-export type SimMode = 'intro' | 'walk' | 'tour';
+export type SimMode = 'intro' | 'walk' | 'tour' | 'iklan' | 'rekam';
 export type FlyTarget = StopId | 'spawn';
 
 export interface SimPose {
@@ -67,6 +77,32 @@ export interface SimSceneOptions {
   onArrive: (target: FlyTarget) => void;
   /** Keadaan tokoh berubah (naik/turun kendaraan, tiba di pompa, isi tangki). */
   onDrive: (state: DriveState) => void;
+  /** Dispenser diklik di mode BrightAds. */
+  onPickDispenser: (id: string) => void;
+  /** Mode rekam video: tanpa loop otomatis; tiap bingkai dimajukan lewat `controller.rekam.frame`. */
+  rekam?: boolean;
+}
+
+/** Pandangan kamera untuk satu bingkai rekaman. */
+export interface RekamView {
+  pos: [number, number, number];
+  look: [number, number, number];
+  /** Sudut pandang vertikal (derajat). Bawaan 62. */
+  fov?: number;
+}
+
+/** Kendali adegan untuk perekaman video bingkai per bingkai. */
+export interface RekamControl {
+  /** Majukan jam adegan `dt` detik dengan kamera di `view`, lalu render satu bingkai. */
+  frame: (dt: number, view: RekamView) => void;
+  /** Suasana cahaya: 0 = siang, 1 = senja. */
+  suasana: (senja: number) => void;
+  /** Gerai mitra baru di OU-012: 0 = lahan kosong, 1 = gerai beroperasi. */
+  gerai: (p: number) => void;
+  /** Setel jam kehidupan (mobil pelanggan, pejalan kaki, lalu lintas) ke `t` detik agar rekaman bisa diulang persis. */
+  hidup: (t: number) => void;
+  /** Posisi layar (px) titik dunia pada bingkai terakhir; null bila di belakang kamera. */
+  project: (at: [number, number, number]) => { x: number; y: number } | null;
 }
 
 export interface SimSceneController {
@@ -84,6 +120,10 @@ export interface SimSceneController {
   setLocked: (locked: boolean) => void;
   /** Tangki kendaraan yang dikendarai diisi penuh. */
   fillTank: () => void;
+  /** Keadaan lapisan BrightAds; kamera mendekat ke dispenser yang dipilih. */
+  setBrightAds: (view: BrightAdsView) => void;
+  /** Hanya ada bila `options.rekam`. */
+  rekam: RekamControl | null;
   dispose: () => void;
 }
 
@@ -115,7 +155,8 @@ const FOLLOW_PITCH = -0.2;
 const FOLLOW_PITCH_LIMIT: [number, number] = [-1.1, 0.3];
 /** Jarak dari badan kendaraan agar bisa dinaiki. */
 const BOARD_REACH = 1.4;
-const TURN_SPEED = 1.9;
+/** Kecepatan putar tokoh berjalan kaki (rad/detik). */
+const FOOT_TURN_SPEED = 2.6;
 const LOOK_SPEED = 0.0045;
 const PITCH_LIMIT = 1.2;
 const OVERVIEW_CENTER = new THREE.Vector3(...CENTER);
@@ -170,7 +211,8 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       renderer.forceContextLoss();
       canvas.remove();
     });
-    let pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+    // Mode rekam merender 2× lalu diperkecil peramban: tepi, bayangan, dan bayangan kontak jadi lebih halus.
+    let pixelRatio = options.rekam ? 2 : Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
     renderer.setPixelRatio(pixelRatio);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
@@ -202,7 +244,8 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     room.dispose();
     pmrem.dispose();
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c4, 1.5));
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xd9d2c4, 1.5);
+    scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xfff4e6, 2.4);
     // Bayangan mencakup seluruh lahan SPBU (±45 m dari pusatnya) plus jalan raya.
     const siteCenter = new THREE.Vector3((SITE.x0 + SITE.x1) / 2, 0, (SITE.z0 + ROAD.z1) / 2);
@@ -216,6 +259,7 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = 0.04;
     sun.shadow.bias = -0.0004;
+    sun.shadow.radius = mobile ? 2 : 3;
     scene.add(sun);
     const fill = new THREE.DirectionalLight(0xe4edfb, 0.7);
     fill.position.set(30, 14, 20);
@@ -236,8 +280,126 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     );
     scene.add(sky);
 
+    // Langit senja untuk video: kubah kedua yang dibaurkan di atas langit siang (lihat `suasana`).
+    const skySenjaTex = kit.canvasTexture(4, 256, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#2d3768');
+      g.addColorStop(0.45, '#a8657a');
+      g.addColorStop(0.75, '#f0a15e');
+      g.addColorStop(1, '#f6c48a');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+    const skySenja = new THREE.Mesh(
+      new THREE.SphereGeometry(355, 32, 16),
+      new THREE.MeshBasicMaterial({ map: skySenjaTex.texture, side: THREE.BackSide, fog: false, depthWrite: false, transparent: true, opacity: 0 }),
+    );
+    skySenja.visible = false;
+    scene.add(skySenja);
+    // Lampu kanopi: hanya menyala saat senja (video); siang hari tidak ikut dihitung sama sekali.
+    const lampuKanopi = [0.2, 0.5, 0.8].map((u) => {
+      const l = new THREE.SpotLight(0xffe6bf, 0, 30, 1.15, 0.9, 1.6);
+      const x = CANOPY.x0 + (CANOPY.x1 - CANOPY.x0) * u;
+      const z = (CANOPY.z0 + CANOPY.z1) / 2;
+      l.position.set(x, GROUND + CANOPY.clearance - 0.15, z);
+      l.target.position.set(x, GROUND, z);
+      l.visible = false;
+      scene.add(l, l.target);
+      return l;
+    });
+    /** Material berpendar (lampu, papan nama, layar) beserta terang siangnya; diisi setelah dunia dibangun. */
+    const pendar: Array<{ m: THREE.MeshStandardMaterial; siang: number; senja: number }> = [];
+    let bloom: UnrealBloomPass | null = null;
+    const SIANG = { fog: new THREE.Color(0xdde8f0), sun: new THREE.Color(0xfff4e6), sunI: 2.4, sunOff: new THREE.Vector3(-30, 52, 26), hemiI: 1.5, hemiSky: new THREE.Color(0xffffff), hemiGround: new THREE.Color(0xd9d2c4), fillI: 0.7, env: 0.3 };
+    const SENJA = { fog: new THREE.Color(0xc9a08f), sun: new THREE.Color(0xffa860), sunI: 1.7, sunOff: new THREE.Vector3(-64, 20, 34), hemiI: 0.75, hemiSky: new THREE.Color(0xffd2a8), hemiGround: new THREE.Color(0x5d5468), fillI: 0.3, env: 0.18 };
+    function suasana(t: number) {
+      const k = Math.min(1, Math.max(0, t));
+      skySenja.visible = k > 0;
+      (skySenja.material as THREE.MeshBasicMaterial).opacity = k;
+      skyColor.copy(SIANG.fog).lerp(SENJA.fog, k);
+      (scene.fog as THREE.Fog).color.copy(skyColor);
+      sun.color.copy(SIANG.sun).lerp(SENJA.sun, k);
+      sun.intensity = SIANG.sunI + (SENJA.sunI - SIANG.sunI) * k;
+      sun.position.copy(siteCenter).add(SIANG.sunOff.clone().lerp(SENJA.sunOff, k));
+      hemi.intensity = SIANG.hemiI + (SENJA.hemiI - SIANG.hemiI) * k;
+      hemi.color.copy(SIANG.hemiSky).lerp(SENJA.hemiSky, k);
+      hemi.groundColor.copy(SIANG.hemiGround).lerp(SENJA.hemiGround, k);
+      fill.intensity = SIANG.fillI + (SENJA.fillI - SIANG.fillI) * k;
+      scene.environmentIntensity = SIANG.env + (SENJA.env - SIANG.env) * k;
+      // Senja: lampu dan papan nama benar-benar menyala, dengan pendar tipis di sekelilingnya.
+      for (const p of pendar) p.m.emissiveIntensity = p.siang + (p.senja - p.siang) * k;
+      for (const l of lampuKanopi) {
+        l.visible = k > 0;
+        l.intensity = 60 * k;
+      }
+      if (bloom) {
+        bloom.enabled = k > 0.02;
+        bloom.strength = 0.34 * k;
+      }
+    }
+
     const world = buildWorld(kit, mats);
     scene.add(world.root);
+    const ads = buildBrightAdsLayer(kit, mats, world.dispensers);
+    scene.add(ads.root);
+    const hidup = buildKehidupan(kit, mats, world.hidup);
+    world.root.add(hidup.root);
+    {
+      const sudah = new Set<THREE.Material>();
+      world.root.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+          const std = m as THREE.MeshStandardMaterial;
+          if (!std?.isMeshStandardMaterial || sudah.has(std) || std.userData.dinamis) continue;
+          sudah.add(std);
+          if (std.emissiveIntensity <= 0 || (!std.emissiveMap && std.emissive.getHex() === 0)) continue;
+          // Papan bergambar memancarkan gambarnya sendiri; lampu polos jauh lebih terang.
+          pendar.push({ m: std, siang: std.emissiveIntensity, senja: std.emissiveMap ? Math.max(0.75, std.emissiveIntensity * 2.2) : std.emissiveIntensity * 3.6 });
+        }
+      });
+    }
+
+    // --- Pasca-proses: bayangan kontak (ambient occlusion) dan pendar lampu ---------------------
+    // Hanya untuk rekaman video. Mode interaktif merender langsung: GTAO menggambar ulang seluruh
+    // adegan dan menghitung bayangan kontak per piksel setiap bingkai, terlalu berat untuk laptop.
+    let composer: EffectComposer | null = null;
+    if (options.rekam) {
+      const target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 2 });
+      composer = new EffectComposer(renderer, target);
+      composer.addPass(new RenderPass(scene, camera));
+      const gtao = new GTAOPass(scene, camera, 2, 2);
+      gtao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.2, thickness: 1.4, distanceFallOff: 0.7, scale: 2.4, samples: 60, screenSpaceRadius: false });
+      gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 2, radius: 10, radiusExponent: 1.5, rings: 3, samples: 24 });
+      gtao.blendIntensity = 1;
+      // Sprite penanda dan bidang tembus pandang (kaca, decal) tidak ikut menghitung bayangan kontak.
+      const lewati: THREE.Object3D[] = [];
+      const renderAo = gtao.render.bind(gtao);
+      gtao.render = (...args: Parameters<typeof renderAo>) => {
+        scene.traverseVisible((o) => {
+          if (o === scene) return;
+          const mesh = o as THREE.Mesh;
+          const mat = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material | undefined;
+          if ((o as THREE.Sprite).isSprite || (mat && (mat.transparent || !mat.depthTest) && !mat.depthWrite)) lewati.push(o);
+        });
+        for (const o of lewati) o.visible = false;
+        renderAo(...args);
+        for (const o of lewati) o.visible = true;
+        lewati.length = 0;
+      };
+      composer.addPass(gtao);
+      bloom = new UnrealBloomPass(new THREE.Vector2(2, 2), 0, 0.4, 1.02);
+      bloom.enabled = false;
+      composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+      const c = composer;
+      cleanups.push(() => {
+        for (const pass of c.passes) pass.dispose?.();
+        c.dispose();
+        target.dispose();
+      });
+    }
+    const gambar = () => (composer ? composer.render() : renderer.render(scene, camera));
     const colliders: Rect[] = world.colliders;
 
     // --- Penanda bernomor & kotak klik ---------------------------------------------------
@@ -308,6 +470,33 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     const keys = new Set<string>();
     const joy = { x: 0, y: 0 };
     let locked = false;
+    /** Kamera orbit mode BrightAds: mengitari titik `target`; `goal` dikejar perlahan. */
+    // Tampak umum dari sisi jalur keluar, di bawah kanopi, menyusuri ketiga baris pulau pompa.
+    const ORBIT_OVERVIEW = { target: new THREE.Vector3(-19, 1.0, -10), yaw: 1.28, pitch: -0.14, dist: 19 };
+    const orbit = { target: ORBIT_OVERVIEW.target.clone(), yaw: ORBIT_OVERVIEW.yaw, pitch: ORBIT_OVERVIEW.pitch, dist: ORBIT_OVERVIEW.dist };
+    const orbitGoal = { target: ORBIT_OVERVIEW.target.clone(), yaw: ORBIT_OVERVIEW.yaw, pitch: ORBIT_OVERVIEW.pitch, dist: ORBIT_OVERVIEW.dist };
+    let adsFocus: string | null | undefined;
+    function orbitPose(o: typeof orbit): Pose {
+      const cp = Math.cos(o.pitch);
+      return {
+        x: o.target.x + Math.sin(o.yaw) * cp * o.dist,
+        y: o.target.y - Math.sin(o.pitch) * o.dist,
+        z: o.target.z + Math.cos(o.yaw) * cp * o.dist,
+        yaw: o.yaw,
+        pitch: o.pitch,
+      };
+    }
+    function focusDispenser(id: string | null) {
+      const ref = id ? world.dispensers.find((d) => d.id === id) : undefined;
+      const info = id ? DISPENSER_BY_ID.get(id) : undefined;
+      if (ref && info) {
+        orbitGoal.target.set(ref.x, ref.y + 1.15, ref.z);
+        // Dari lajur yang kosong, sedikit menyerong agar muka depan dan samping terlihat.
+        orbitGoal.yaw = info.muka > 0 ? 0.42 * -ref.sisi : Math.PI + 0.42 * ref.sisi;
+        orbitGoal.pitch = -0.2;
+        orbitGoal.dist = 3.6;
+      } else Object.assign(orbitGoal, { ...ORBIT_OVERVIEW, target: ORBIT_OVERVIEW.target.clone() });
+    }
 
     // --- Tokoh & kendaraan --------------------------------------------------------------------
     const { avatar } = world.actors;
@@ -363,7 +552,9 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     const hitsStatic = (x: number, z: number, pad: number) => colliders.some((r) => inRect(r, x, z, pad));
     const hitsVehicle = (x: number, z: number, pad: number, except?: Vehicle) =>
       vehicleList.some((v) => v !== except && inVehicle(v.spec, v.x, v.z, v.heading, x, z, pad));
-    const footFree = (x: number, z: number) => inRect(WALK_BOUNDS, x, z) && !hitsStatic(x, z, RADIUS) && !hitsVehicle(x, z, RADIUS);
+    const footFree = (x: number, z: number) => inRect(WALK_BOUNDS, x, z) && !hitsStatic(x, z, RADIUS) && !hitsVehicle(x, z, RADIUS) && !hidup.kena(x, z, RADIUS);
+    /** Mobil pelanggan menghalangi langkah, kecuali tokoh sudah telanjur di dalamnya (agar selalu bisa keluar). */
+    const hitsPelanggan = (x: number, z: number) => hidup.kena(x, z, RADIUS) && !hidup.kena(player.x, player.z, RADIUS);
 
     /** Titik lapang terdekat dari (x, z), dicari melingkar sampai 4 m. */
     function freeSpotNear(x: number, z: number): [number, number] | null {
@@ -517,11 +708,11 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     function walk(dx: number, dz: number) {
       if (dx) {
         const x = blockedAxis(player.x + dx, player.z, dx, 0).x;
-        if (!hitsVehicle(x, player.z, RADIUS)) player.x = x;
+        if (!hitsVehicle(x, player.z, RADIUS) && !hitsPelanggan(x, player.z)) player.x = x;
       }
       if (dz) {
         const z = blockedAxis(player.x, player.z + dz, 0, dz).z;
-        if (!hitsVehicle(player.x, z, RADIUS)) player.z = z;
+        if (!hitsVehicle(player.x, z, RADIUS) && !hitsPelanggan(player.x, z)) player.z = z;
       }
       player.x = Math.min(WALK_BOUNDS.x1, Math.max(WALK_BOUNDS.x0, player.x));
       player.z = Math.min(WALK_BOUNDS.z1, Math.max(WALK_BOUNDS.z0, player.z));
@@ -529,6 +720,9 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
 
     /** Kendaraan bertabrakan di posisi ini: bangunan, rintangan, batas pelataran, atau kendaraan lain. */
     function vehicleBlocked(v: Vehicle, x: number, z: number, heading: number) {
+      // Mobil pelanggan: menghalangi, kecuali sudah bersinggungan (agar kendaraan tidak terkunci).
+      const kena = (pts: Array<[number, number]>) => pts.some(([px, pz]) => hidup.kena(px, pz, 0.05));
+      if (kena(vehiclePoints(v.spec, x, z, heading)) && !kena(vehiclePoints(v.spec, v.x, v.z, v.heading))) return true;
       for (const [px, pz] of vehiclePoints(v.spec, x, z, heading)) {
         if (!inRect(DRIVE_BOUNDS, px, pz) || hitsStatic(px, pz, 0.02) || hitsVehicle(px, pz, 0.05, v)) return true;
         if (VEHICLE_BLOCKS.some((r) => inRect(r, px, pz))) return true;
@@ -643,7 +837,14 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
     // --- Pointer: seret untuk menoleh, klik untuk memilih tenant --------------------------
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
+    function pickDispenser(clientX: number, clientY: number): string | null {
+      const rect = canvas.getBoundingClientRect();
+      ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camera);
+      return (raycaster.intersectObjects(ads.hitBoxes, false)[0]?.object.userData.dispenserId as string | undefined) ?? null;
+    }
     function pick(clientX: number, clientY: number): StopId | null {
+      if (mode === 'iklan') return null;
       const rect = canvas.getBoundingClientRect();
       ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(ndc, camera);
@@ -670,6 +871,11 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
           follow.yaw += (ev.clientX - drag.x) * LOOK_SPEED;
           follow.pitch = Math.max(FOLLOW_PITCH_LIMIT[0], Math.min(FOLLOW_PITCH_LIMIT[1], follow.pitch + (ev.clientY - drag.y) * LOOK_SPEED));
           follow.lastDrag = time;
+        } else if (mode === 'iklan' && !fly) {
+          orbitGoal.yaw += (ev.clientX - drag.x) * LOOK_SPEED;
+          orbitGoal.pitch = Math.max(-1.35, Math.min(-0.04, orbitGoal.pitch + (ev.clientY - drag.y) * LOOK_SPEED));
+          orbit.yaw = orbitGoal.yaw;
+          orbit.pitch = orbitGoal.pitch;
         } else if (mode !== 'intro' && !fly) {
           cam.yaw += (ev.clientX - drag.x) * LOOK_SPEED;
           cam.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, cam.pitch + (ev.clientY - drag.y) * LOOK_SPEED));
@@ -682,7 +888,7 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       hoverQueued = true;
       requestAnimationFrame(() => {
         hoverQueued = false;
-        if (!drag && !disposed) canvas.style.cursor = pick(ev.clientX, ev.clientY) ? 'pointer' : 'grab';
+        if (!drag && !disposed) canvas.style.cursor = (mode === 'iklan' ? pickDispenser(ev.clientX, ev.clientY) : pick(ev.clientX, ev.clientY)) ? 'pointer' : 'grab';
       });
     });
     const release = (e: Event) => {
@@ -692,12 +898,29 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       const quick = performance.now() - drag.t < 500;
       drag = null;
       canvas.style.cursor = 'grab';
+      if (e.type === 'pointerup' && moved < 6 && quick && mode === 'iklan') {
+        const id = pickDispenser(ev.clientX, ev.clientY);
+        if (id) options.onPickDispenser(id);
+        return;
+      }
       if (e.type === 'pointerup' && moved < 6 && quick && mode !== 'intro') {
         const id = pick(ev.clientX, ev.clientY);
         if (id) options.onSelect(id);
       }
     };
     listen(canvas, 'pointerup', release);
+    // Roda tetikus: zoom kamera orbit di mode BrightAds.
+    listen(
+      canvas,
+      'wheel',
+      (e) => {
+        if (mode !== 'iklan') return;
+        e.preventDefault();
+        const ev = e as WheelEvent;
+        orbitGoal.dist = Math.max(2.2, Math.min(48, orbitGoal.dist * Math.exp(ev.deltaY * 0.0012)));
+      },
+      { passive: false },
+    );
     listen(canvas, 'pointercancel', release);
 
     // --- Ukuran & visibilitas ---------------------------------------------------------------
@@ -707,6 +930,8 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       const h = height();
       if (!w || !h) return;
       renderer.setSize(w, h, false);
+      composer?.setPixelRatio(pixelRatio);
+      composer?.setSize(w, h);
       camera.aspect = w / h;
       camera.fov = h > w ? 74 : 62;
       appliedInset = -1;
@@ -788,26 +1013,60 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
             follow.pitch += (FOLLOW_PITCH - follow.pitch) * a;
           }
         } else {
-          follow.yaw -= turn * TURN_SPEED * dt;
-          const moving = Math.abs(fwd) > 0.05 || Math.abs(side) > 0.05;
-          if (moving) {
-            const len = Math.max(1, Math.hypot(fwd, side));
-            const run = keys.has('ShiftLeft') || keys.has('ShiftRight');
-            const speed = (run ? RUN_SPEED : WALK_SPEED) * Math.min(1, Math.hypot(fwd, side)) * dt;
+          const joyX = locked ? 0 : joy.x;
+          const joyY = locked ? 0 : joy.y;
+          const joyActive = Math.hypot(joyX, joyY) > 0.05;
+          // Papan ketik: W/S maju-mundur searah hadap tokoh, A/D (atau ←/→) memutar tokoh; kamera mengikuti.
+          // Joystick ponsel: gerak relatif terhadap kamera (dorong ke atas = menjauh dari kamera).
+          const keyFwd = locked ? 0 : k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown');
+          const steer = locked ? 0 : Math.max(-1, Math.min(1, k('KeyD') - k('KeyA') + turn));
+          const run = keys.has('ShiftLeft') || keys.has('ShiftRight');
+          let mx = 0;
+          let mz = 0;
+          let speed = 0;
+          let gait = 1;
+          let turning = false;
+          if (joyActive) {
+            const len = Math.max(1, Math.hypot(joyY, joyX));
             const sin = Math.sin(follow.yaw);
             const cos = Math.cos(follow.yaw);
-            // Arah gerak relatif terhadap kamera: maju = menjauh dari kamera.
-            const mx = (-sin * fwd + cos * side) / len;
-            const mz = (-cos * fwd - sin * side) / len;
+            mx = (-sin * joyY + cos * joyX) / len;
+            mz = (-cos * joyY - sin * joyX) / len;
+            speed = WALK_SPEED * Math.min(1, Math.hypot(joyX, joyY)) * dt;
+            player.yaw += wrapAngle(Math.atan2(-mx, -mz) - player.yaw) * (1 - Math.exp(-dt * 12));
+          } else {
+            player.yaw -= steer * FOOT_TURN_SPEED * dt;
+            turning = Math.abs(steer) > 0.05;
+            if (keyFwd !== 0) {
+              const dir = Math.sign(keyFwd);
+              const fast = dir > 0 && run;
+              mx = -Math.sin(player.yaw) * dir;
+              mz = -Math.cos(player.yaw) * dir;
+              // Mundur lebih pelan daripada maju.
+              speed = (fast ? RUN_SPEED : WALK_SPEED) * (dir < 0 ? 0.55 : 1) * dt;
+              gait = fast ? 1.25 : 1;
+            }
+          }
+          const moving = speed > 0;
+          if (moving) {
             const steps = Math.max(1, Math.ceil(speed / 0.2));
             for (let i = 0; i < steps; i++) walk(mx * (speed / steps), mz * (speed / steps));
-            const want = Math.atan2(-mx, -mz);
-            player.yaw += wrapAngle(want - player.yaw) * (1 - Math.exp(-dt * 12));
             player.stride += (speed / 0.62) * Math.PI * 0.5;
-            player.amount += ((run ? 1.25 : 1) - player.amount) * (1 - Math.exp(-dt * 10));
+            player.amount += (gait - player.amount) * (1 - Math.exp(-dt * 10));
+          } else if (turning) {
+            // Berputar di tempat: langkah kecil agar tidak terlihat meluncur.
+            player.stride += FOOT_TURN_SPEED * dt * 1.6;
+            player.amount += (0.5 - player.amount) * (1 - Math.exp(-dt * 10));
           } else {
             player.amount *= Math.exp(-dt * 10);
             if (player.amount < 0.02) player.amount = 0;
+          }
+          // Kendali papan ketik: kamera mengikuti dari belakang tokoh; seretan tetikus didahulukan sebentar.
+          // Joystick tidak memutar kamera, agar arah dorongan tetap sama dengan arah layar.
+          if (!joyActive && (moving || turning) && time - follow.lastDrag > 0.8) {
+            const a = reduced ? 1 : 1 - Math.exp(-dt * 6);
+            follow.yaw += wrapAngle(player.yaw - follow.yaw) * a;
+            follow.pitch += (FOLLOW_PITCH - follow.pitch) * (1 - Math.exp(-dt * 2.5));
           }
           avatar.walk(reduced ? 0 : player.stride, reduced ? 0 : player.amount);
           syncAvatar();
@@ -834,6 +1093,16 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
         if (!player.riding) avatar.group.visible = follow.dist > 1.0;
       }
 
+      if (mode === 'iklan' && !fly) {
+        const a = reduced ? 1 : 1 - Math.exp(-dt * 3.2);
+        orbit.target.lerp(orbitGoal.target, a);
+        orbit.yaw += wrapAngle(orbitGoal.yaw - orbit.yaw) * a;
+        orbit.pitch += (orbitGoal.pitch - orbit.pitch) * a;
+        orbit.dist += (orbitGoal.dist - orbit.dist) * a;
+        Object.assign(cam, orbitPose(orbit));
+      }
+      ads.tick(time);
+
       // Tokoh dekat titik mana?
       let next: StopId | null = null;
       if (mode === 'walk' && !fly) {
@@ -856,12 +1125,20 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
 
       // Penanda melayang; yang sedang didekati/dipilih membesar.
       for (const m of markers) {
+        m.sprite.visible = mode !== 'iklan' && mode !== 'rekam';
         const active = m.id === near || m.id === highlight;
         // Ukuran mengikuti jarak: kecil saat dekat (tidak menutupi tenant), tetap terbaca dari jauh.
         const dist = Math.hypot(cam.x - m.base.x, cam.y - m.base.y, cam.z - m.base.z);
         const s = (active ? 1.25 : 1) * Math.min(2.2, Math.max(0.45, dist * 0.075));
         m.sprite.scale.set(0.8 * s, s, 1);
         m.sprite.position.y = m.base.y + (reduced ? 0 : Math.sin(time * 2 + m.phase) * 0.15);
+      }
+
+      // Kehidupan: mobil pelanggan memberi jalan kepada tokoh pemain (bila terlihat) dan kendaraannya.
+      if (!reduced) {
+        const lain: XZ[] = vehicleList.map((v) => [v.x, v.z]);
+        if (mode === 'walk' && !player.riding) lain.push([player.x, player.z]);
+        hidup.update(dt, lain);
       }
 
       // Lalu lintas jalan.
@@ -898,8 +1175,9 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       const dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.25);
       lastFrame = now;
       if (!tabVisible || contextLost || !sized) return;
+      if (options.rekam && readySent) return;
       update(dt);
-      renderer.render(scene, camera);
+      gambar();
       if (!readySent) {
         readySent = true;
         options.onReady();
@@ -908,7 +1186,7 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
       fpsFrames++;
       fpsTime += dt;
       if (fpsTime > 3) {
-        if (fpsFrames / fpsTime < 40 && pixelRatio > 1) {
+        if (!options.rekam && fpsFrames / fpsTime < 40 && pixelRatio > 1) {
           pixelRatio = Math.max(1, pixelRatio - 0.25);
           renderer.setPixelRatio(pixelRatio);
           layout();
@@ -947,8 +1225,18 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
         keys.clear();
         if (next === 'intro') fly = null;
         // Tur: kendaraan kembali ke parkir agar tidak menghalangi sudut pandang tenant; tokoh disembunyikan.
-        if (next === 'tour' || (next === 'walk' && prev !== 'walk')) resetActors();
-        avatar.group.visible = next !== 'tour';
+        if (next === 'tour' || next === 'iklan' || next === 'rekam' || (next === 'walk' && prev !== 'walk')) resetActors();
+        avatar.group.visible = next !== 'tour' && next !== 'iklan' && next !== 'rekam';
+        if (next === 'iklan' && prev !== 'iklan') {
+          // Mulai orbit dari pose kamera sekarang agar perpindahannya mulus.
+          fly = null;
+          const look = new THREE.Vector3(-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), -Math.cos(cam.yaw) * Math.cos(cam.pitch));
+          const d = Math.max(4, Math.min(40, Math.hypot(cam.x - orbitGoal.target.x, cam.y - orbitGoal.target.y, cam.z - orbitGoal.target.z)));
+          orbit.target.set(cam.x, cam.y, cam.z).addScaledVector(look, d);
+          orbit.yaw = cam.yaw;
+          orbit.pitch = cam.pitch;
+          orbit.dist = d;
+        }
       },
       flyTo,
       setMove: (x, y) => {
@@ -979,10 +1267,45 @@ export function createSimulationScene(container: HTMLElement, options: SimSceneO
         locked = next;
         keys.clear();
       },
+      setBrightAds: (view) => {
+        ads.apply(view);
+        if (view.aktif && view.dipilih !== adsFocus) {
+          adsFocus = view.dipilih;
+          focusDispenser(view.dipilih);
+        }
+        if (!view.aktif) adsFocus = undefined;
+      },
       fillTank: () => {
         if (player.riding) vehicles[player.riding].fuel = 1;
         emitDrive();
       },
+      rekam: options.rekam
+        ? {
+            frame: (dt, view) => {
+              if (mode !== 'rekam') return;
+              fly = null;
+              Object.assign(cam, poseFromView({ pos: view.pos, look: view.look }));
+              const fov = view.fov ?? 62;
+              if (camera.fov !== fov) {
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+              }
+              update(dt);
+              gambar();
+            },
+            suasana,
+            gerai: (p) => world.geraiBaru(p),
+            hidup: (t) => {
+              time = t;
+              hidup.setel(t);
+            },
+            project: (at) => {
+              const v = new THREE.Vector3(...at).project(camera);
+              if (v.z > 1) return null;
+              return { x: ((v.x + 1) / 2) * width(), y: ((1 - v.y) / 2) * height() };
+            },
+          }
+        : null,
       dispose,
     };
   } catch (error) {

@@ -109,6 +109,40 @@ export const ISLAND_ROWS: Array<{ z: number; nos: XZ; products: string[] }> = [
 ];
 export const ISLAND_RECTS = ISLAND_ROWS.flatMap(({ z }) => ISLAND.xs.map((x) => rectAt(x, z, ISLAND.length, ISLAND.depth)));
 
+/** Dispenser BBM: dua per pulau di x ± `offset` dari tengah pulau, muka layar menghadap ±z (lajur). */
+export const DISPENSER = { width: 0.95, height: 1.9, depth: 0.55, offset: 1.75 } as const;
+
+/** Persegi di muka komponen: u = mendatar (−lebar/2..lebar/2, kanan pengamat positif), v = tinggi dari atas pulau. */
+export interface FaceRect {
+  u0: number;
+  u1: number;
+  v0: number;
+  v1: number;
+}
+const fr = (u0: number, u1: number, v0: number, v1: number): FaceRect => ({ u0, u1, v0, v1 });
+
+/**
+ * Tata letak komponen di muka dispenser. Satu sumber untuk gambar detail dispenser (build-world)
+ * dan uji tumpang-tindih media iklan (brightads). Muka depan = sisi layar (±z), muka samping = ±x.
+ */
+export const DISPENSER_FACE = {
+  layar: [fr(-0.25, 0.25, 1.21, 1.55)],
+  harga: [fr(-0.15, 0.15, 1.07, 1.17)],
+  jenis: [fr(-0.44, -0.2, 1.05, 1.15), fr(0.2, 0.44, 1.05, 1.15)],
+  nozzle: [fr(-0.46, -0.18, 0.84, 1.05), fr(0.18, 0.46, 0.84, 1.05)],
+  /** Ruang gerak selang di sudut atas saat nozzle diangkat. */
+  selang: [fr(-0.72, -0.4, 1.35, 2.45), fr(0.4, 0.72, 1.35, 2.45)],
+  esd: [fr(0.31, 0.44, 1.41, 1.54)],
+  instruksi: [fr(0.3, 0.45, 1.2, 1.37)],
+  tera: [fr(-0.45, -0.3, 1.2, 1.54)],
+  akses: [fr(-0.42, 0.42, 0.44, 0.82)],
+} as const;
+export const DISPENSER_SIDE = {
+  ventilasi: [fr(-0.2, 0.2, 0.06, 0.34)],
+} as const;
+/** APAR di setiap pulau: di antara dispenser kedua dan bollard ujung (x tengah pulau + 2,5 m). */
+export const ISLAND_APAR_DX = 2.5;
+
 /** Papan identitas SPBU di taman, menghadap jalan. */
 export const PYLON_AT: XZ = [-22, 13];
 
@@ -137,7 +171,8 @@ export const LPG3: Unit = { at: [10.4, -37.9], face: '-x', width: 3, depth: 2.2 
 export const LPG3_TENT: Unit = { at: [10.4, -40.6], face: '-x', width: 2.4, depth: 2.4 };
 /** Gudang Bright Gas (LPG nonsubsidi), 7 × 7 m di data; menghadap jalur keluar. */
 export const BRIGHT_GAS: Unit = { at: [10.4, 8.6], face: '-x', width: 7, depth: 6.4 };
-export const GRAB: Unit = { at: [6.7, 2.6], face: '-x', width: 3, depth: 3 };
+/** Tenda Grab: di paving sebelah selatan Kopi Kenangan, tidak lagi menutupi muka kedai dan di luar jalur keluar. */
+export const GRAB: Unit = { at: [7.2, 3.3], face: '-x', width: 3, depth: 3 };
 export const BTS_AT: XZ = [20, 9.6];
 export const FLAGS: XZ[] = [
   [8.6, 13.4],
@@ -263,15 +298,16 @@ export const VEHICLE_BLOCKS: Rect[] = [LAWN];
 
 /** Batas berkendara: pelataran SPBU sampai mulut jalur masuk/keluar, tidak ke jalan raya. */
 export const DRIVE_BOUNDS = rect(SITE.x0 + 0.6, SITE.z0 + 0.6, SITE.x1 - 0.6, SITE.z1 + 0.2);
-export const TRUCK_AT: XZ = [-21, -17.3];
+/** Truk boks mengisi di pulau diesel sisi timur, sehingga pulau pompa terlihat utuh dari pintu masuk. */
+export const TRUCK_AT: XZ = [-13, -17.3];
 
 /** Pohon trembesi bertajuk lebar di taman (seperti di foto jalan). */
+/** Ditata agar tajuknya tidak menutupi mulut jalur masuk, muka kanopi, dan papan identitas (x = −22). */
 export const BIG_TREES: Array<{ at: XZ; scale: number }> = [
-  { at: [-29.5, 5], scale: 1.1 },
-  { at: [-18.5, 9], scale: 1.2 },
+  { at: [-31.5, 8.5], scale: 1 },
+  { at: [-14.5, 8], scale: 1.05 },
   { at: [-9.5, 13], scale: 1 },
   { at: [-6.6, 6.4], scale: 0.95 },
-  { at: [-34, 12.5], scale: 0.85 },
 ];
 /** Pohon tegak (glodokan) di sepanjang pagar. */
 export const TALL_TREES: XZ[] = [
@@ -280,10 +316,11 @@ export const TALL_TREES: XZ[] = [
   [-4, -40.6],
   [0, -40.8],
   [4, -40.6],
-  [-45, -30],
-  [-45, -20],
-  [-45, -8],
-  [-45, 4],
+  // Pagar barat: jeda di z −23…−5 membuka pandangan dari pintu masuk ke kanopi.
+  [-45, -33],
+  [-45, -25.5],
+  [-45, -3],
+  [-45, 4.5],
   [-45, 12],
   [22, -39],
   [27, -33],
@@ -402,6 +439,25 @@ export const PLACES: Record<StopId, Place> = {
     view: { pos: [3.8, EYE, -2.2], look: [lahanC[0], 0.5, lahanC[1]] },
   },
 };
+
+// ---------------------------------------------------------------------------------------
+// Marka tata letak: zona kios, parkir, antrean, dan penyeberangan pejalan kaki
+// ---------------------------------------------------------------------------------------
+
+/** Alas paving bersama untuk kios nitrogen dan Roti'O, sejajar dengan lahan OU-012. */
+export const ZONA_KIOS = rect(-4.4, 3.8, -0.25, 12.9);
+/** Petak parkir motor di tepi teras, di antara pintu Bright Store dan Kopi Kenangan. */
+export const PARKIR_MOTOR = { r: rect(7.15, -9.75, 8.75, -3.25), jarak: 0.9, z0: -9.2, jumlah: 7 } as const;
+/** Petak parkir mobil; `sepanjang` = sumbu tempat petak berjajar. */
+export const PARKIR_MOBIL: Array<{ r: Rect; n: number; sepanjang: 'x' | 'z' }> = [
+  { r: rect(-7.5, -40, 2.9, -36), n: 4, sepanjang: 'x' },
+  { r: rect(-43.9, -40, -36.1, -36), n: 3, sepanjang: 'x' },
+  { r: rect(4.2, -35.8, 8.7, -28), n: 3, sepanjang: 'z' },
+];
+/** Penyeberangan dari sisi kanopi ke pintu Bright Store (z dunia −14,7…−12,5). */
+export const ZEBRA = { x0: -1.2, x1: 8.6, z: -13.6, lebar: 2.2 } as const;
+/** Garis pemisah antrean: perpanjangan garis tengah pulau pompa ke arah jalur masuk. */
+export const ANTREAN = { x0: -36, x1: -28.6 } as const;
 
 /** Garis besar untuk peta mini. */
 export const MAP_SHAPES: Array<{ r: Rect; kind: 'bangunan' | 'kanopi' | 'lahan' | 'rumput' | 'jalur' }> = [

@@ -19,9 +19,23 @@ export function bolehBukaDasbor(appMetadata: unknown): boolean {
   return ruangDari(appMetadata) === "nfr";
 }
 
-/** Halaman depan ALP dan halaman kelompok kerja terbuka; semua yang lain butuh akun tim NFR. */
+/**
+ * Halaman depan ALP, halaman kelompok kerja, dan deck presentasi terbuka; semua yang lain butuh akun tim NFR.
+ * Deck presentasi (/presentasi → public/presentasi/, salinan out/presentasi_html) sengaja publik atas
+ * permintaan tim: isinya materi presentasi dengan angka agregat, bukan data kontrak atau tarif per tenant.
+ * Gambar deck lama di /deck/… tetap tertutup.
+ */
 export function rutePublik(path: string): boolean {
-  return path === "/" || path === HALAMAN_MASUK || path.startsWith("/kelompok-kerja/");
+  // Penyaji berkas statis mendekode %2f lagi, sehingga /presentasi/..%2fmap_points.json membuka berkas di luar
+  // awalan yang terbuka. Awalan publik tidak pernah butuh %, .. atau garis miring terbalik: jalur seperti itu ditolak.
+  if (/%|\.\.|\\/.test(path)) return false;
+  return (
+    path === "/" ||
+    path === HALAMAN_MASUK ||
+    path.startsWith("/kelompok-kerja/") ||
+    path === "/presentasi" ||
+    path.startsWith("/presentasi/")
+  );
 }
 
 /**
