@@ -25,6 +25,8 @@
   Slide 16: Proposed Solution — BrightAds (slide 11 pptx): permintaan iklan, orkestrasi BrightAds, jaringan media SPBU, perjalanan advertiser.
   Slide 17: Media Inventory & Product Portfolio (slide 12 pptx): foto ekosistem bertitik 1–6, 6 kartu media, alur nilai, 3 produk.
   Slide 18: video simulasi BrightMatch & BrightAds (versi 2, 3:22), layar penuh seperti slide 2.
+  Slide 19: From Fuel Stations to Growth Stations: infografik yang teks, kartu, label, dan pitanya dihapus dari gambar
+  (aset/s19-latar.jpg, alat/bersihkan-s19.py) lalu ditulis ulang sebagai HTML yang bergerak, seperti slide 1.
 -->
 <style>
   @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: block; src: url(aset/fonts/poppins-600.woff2) format('woff2'); }
@@ -32,6 +34,8 @@
   @font-face { font-family: 'Poppins'; font-style: italic; font-weight: 600; font-display: block; src: url(aset/fonts/poppins-600i.woff2) format('woff2'); }
   @font-face { font-family: 'Poppins'; font-style: italic; font-weight: 800; font-display: block; src: url(aset/fonts/poppins-800i.woff2) format('woff2'); }
   @font-face { font-family: 'Poppins'; font-style: italic; font-weight: 900; font-display: block; src: url(aset/fonts/poppins-900i.woff2) format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: block; src: url(aset/fonts/poppins-800.woff2) format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 900; font-display: block; src: url(aset/fonts/poppins-900.woff2) format('woff2'); }
 
   :root { --merah: #ED1C2E; --merah-tua: #A10D19; --biru: #0B57C9; --biru-tua: #06307A; --lime: #CFF21F; --kuning: #FFE01A; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1540,6 +1544,130 @@
   .s17 .sumber17 { position: absolute; left: 80px; right: 80px; top: 954px; font: italic 600 13px/1.45 Poppins, sans-serif; color: rgba(232, 236, 243, .5); opacity: 0; }
   .s17.main .sumber17 { animation: pudar .6s ease-out 3.2s both; }
 
+  /* ---------------------------------------------------------------- Slide 19: From Fuel Stations to Growth Stations */
+  /* Semua koordinat di dalam .bingkai19 = piksel gambar asli (1672×941), diskalakan ke panggung 1920×1080. */
+  @property --warna19 { syntax: '<percentage>'; inherits: false; initial-value: 33%; }
+  @property --sx { syntax: '<number>'; inherits: true; initial-value: 1110; }
+  @property --sy { syntax: '<number>'; inherits: true; initial-value: 470; }
+  @property --srx { syntax: '<number>'; inherits: true; initial-value: 560; }
+  @property --sry { syntax: '<number>'; inherits: true; initial-value: 200; }
+  .s19 { background: #e9f3fc; color: #04215a; }
+  .s19 .lapis19 { position: absolute; inset: 0; will-change: transform; }
+  .s19 .lapis19.blk { transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -7px), 0); }
+  .s19 .lapis19.dpn { transform: translate3d(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 5px), 0); pointer-events: none; }
+  .bingkai19 { position: absolute; left: -8px; top: -5px; width: 1672px; height: 941px; transform: scale(1.158); transform-origin: 0 0; }
+  .bingkai19 > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Sisi kanan mula-mula kelabu (SPBU biasa), lalu warna menyapu dari panah ke kanan: SPBU menjadi Growth Station. */
+  .bingkai19 > img.kelabu { filter: grayscale(1) brightness(1.06) contrast(.92);
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--warna19), #000 calc(var(--warna19) + 8%)); mask-image: linear-gradient(90deg, transparent var(--warna19), #000 calc(var(--warna19) + 8%)); }
+  .s19.main .bingkai19 > img.kelabu { animation: warnai19 1.5s cubic-bezier(.45, 0, .25, 1) 2.0s both; }
+  @keyframes warnai19 { to { --warna19: 108%; } }
+
+  /* Kilau yang meluncur di atas panah hijau (topeng = bentuk panah). */
+  .panah19 { position: absolute; left: 483px; top: 453px; width: 105px; height: 91px; pointer-events: none;
+    -webkit-mask: url(aset/s19-panah-topeng.png) 0 0 / 100% 100% no-repeat; mask: url(aset/s19-panah-topeng.png) 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%) 120% 0 / 300% 100% no-repeat; }
+  .s19.main .panah19 { animation: kilap19 1.1s ease-in-out 1.45s both, kilap19 1.1s ease-in-out 6.5s infinite; }
+  @keyframes kilap19 { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+  /* Titik nilai yang beredar di sepanjang garis putus-putus (di belakang kartu). */
+  .alur19 { position: absolute; inset: 0; width: 1672px; height: 941px; overflow: visible; pointer-events: none; opacity: 0; }
+  .alur19 circle { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .95)); }
+  .s19.main .alur19 { animation: muncul19 .8s ease-out 4.2s both; }
+  @keyframes muncul19 { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Sorotan saat kartu atau label disentuh: gambar diredupkan kecuali bagian yang bersangkutan. */
+  .sorot19 { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s, --sx .45s, --sy .45s, --srx .45s, --sry .45s;
+    background: radial-gradient(calc(var(--srx) * 1px) calc(var(--sry) * 1px) at calc(var(--sx) * 1px) calc(var(--sy) * 1px), transparent 72%, rgba(4, 22, 58, .5) 100%); }
+  .s19.memilih .sorot19 { opacity: 1; }
+
+  /* Judul */
+  .tri19 { position: absolute; left: 97px; top: 51px; display: flex; gap: 3px; height: 9px; }
+  .tri19 i { display: block; height: 100%; border-radius: 5px; transform-origin: left center; }
+  .s19 .tri19 i { scale: 0 1; }
+  .s19.main .tri19 i { animation: tumbuh19 .45s cubic-bezier(.6, 0, .3, 1) both; animation-delay: calc(.35s + var(--i) * .12s); }
+  @keyframes tumbuh19 { from { scale: 0 1; } to { scale: 1 1; } }
+  .judul19 { position: absolute; left: 95px; top: 80px; font: 800 58px/1 Poppins, sans-serif; letter-spacing: -.01em; white-space: nowrap; color: #041f56; }
+  .judul19 .k { display: inline-block; }
+  /* Judul naik kata per kata, termasuk GROWTH STATIONS (merah, tanpa kilau). */
+  .s19 .judul19 .k, .s19 .sub19 { opacity: 0; }
+  .s19.main .judul19 .k { animation: naik19 .7s cubic-bezier(.2, .9, .25, 1.15) both; animation-delay: calc(.5s + var(--k) * .09s); }
+  @keyframes naik19 { from { opacity: 0; transform: translateY(34px) rotate(3deg); } to { opacity: 1; transform: none; } }
+  .judul19 .merah { color: #e00c0b; }
+  @keyframes letup19 { from { opacity: 0; transform: scale(.55) translateY(24px); } to { opacity: 1; transform: none; } }
+  .sub19 { position: absolute; left: 97px; top: 142px; font: italic 600 26.9px/1.3 Poppins, sans-serif; color: #0b2a5e; white-space: nowrap; }
+  .s19.main .sub19 { animation: muncul19b .8s ease-out 1.35s both; }
+  @keyframes muncul19b { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Kartu Assets / Partnerships / Transactions / Attention */
+  .kartu19 { position: absolute; height: 115px; border-radius: 16px; background: linear-gradient(#fff, #f8fbfe); cursor: default;
+    box-shadow: inset 0 0 0 1.5px #dbe8f7, 0 -7px 0 0 transparent, 0 7px 0 0 var(--c), 0 12px 22px rgba(20, 60, 130, .22);
+    transition: translate .25s, box-shadow .25s; }
+  .kartu19 .ik { position: absolute; }
+  .kartu19 .gr { position: absolute; top: 18px; width: 2px; height: 74px; background: #aacff0; border-radius: 1px; }
+  .kartu19 .tx { position: absolute; top: 13px; right: 12px; }
+  .kartu19 b { display: block; font: 700 27px/1.25 Poppins, sans-serif; color: #00165b; letter-spacing: -.005em; }
+  .kartu19 p { font: 600 18px/1.33 Poppins, sans-serif; color: #0b2a5e; margin-top: 3px; white-space: nowrap; }
+  .kartu19:hover, .s19 .kartu19.nyala { translate: 0 -5px; box-shadow: inset 0 0 0 2px var(--c), 0 -7px 0 0 transparent, 0 7px 0 0 var(--c), 0 18px 34px rgba(20, 60, 130, .32); }
+  .s19 .kartu19, .s19 .kartu19 .ik, .s19 .kartu19 b, .s19 .kartu19 p, .s19 .kartu19 .gr { opacity: 0; }
+  .s19.main .kartu19 { animation: kartu19 .6s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: var(--d); }
+  @keyframes kartu19 { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+  .s19.main .kartu19 .gr { animation: garis19 .4s ease-out both; animation-delay: calc(var(--d) + .3s); }
+  @keyframes garis19 { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+  .s19.main .kartu19 b { animation: muncul19b .5s ease-out both; animation-delay: calc(var(--d) + .35s); }
+  .s19.main .kartu19 p { animation: muncul19b .5s ease-out both; animation-delay: calc(var(--d) + .5s); }
+  .s19.main .kartu19 .ik { animation: var(--gerak) .7s both; animation-delay: calc(var(--d) + .25s); }
+  @keyframes jatuh19 { 0% { opacity: 0; transform: translateY(-46px); } 45% { opacity: 1; transform: translateY(4px); }
+    65% { transform: translateY(-9px); } 82% { transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
+  @keyframes jabat19 { 0% { opacity: 0; transform: scale(.5) rotate(-14deg); } 40% { opacity: 1; transform: scale(1.08) rotate(9deg); }
+    60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } 100% { opacity: 1; transform: none; } }
+  @keyframes dorong19 { 0% { opacity: 0; transform: translateX(-56px) rotate(-6deg); } 60% { opacity: 1; transform: translateX(6px) rotate(3deg); }
+    80% { transform: translateX(-2px) rotate(-1deg); } 100% { opacity: 1; transform: none; } }
+  @keyframes tumbuhIk19 { from { opacity: 1; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+  .kartu19:hover .ik { scale: 1.08; } .kartu19 .ik { transition: scale .25s; }
+
+  /* Label Fuel Station / Growth Station */
+  .pil19 { position: absolute; display: grid; place-items: center; border-radius: 999px; border: 4px solid #fff; cursor: default;
+    font: italic 700 27.5px/1 Poppins, sans-serif; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, .22); box-shadow: 0 6px 14px rgba(20, 50, 110, .25);
+    transition: translate .25s, box-shadow .25s; }
+  .pil19.bbm { left: 150px; top: 597px; width: 252px; height: 50px; background: linear-gradient(#7689af, #586c97); }
+  .pil19.tumbuh { left: 1103px; top: 592px; width: 311px; height: 55px; background: linear-gradient(#f86063, #e32c3a 55%, #ea2f3b); font-size: 30px; }
+  .pil19:hover, .s19 .pil19.nyala { translate: 0 -4px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .6), 0 12px 24px rgba(20, 50, 110, .35); }
+  .s19 .pil19 { opacity: 0; }
+  .s19.main .pil19.bbm { animation: letup19 .6s cubic-bezier(.2, 1.4, .35, 1) 1.1s both; }
+  .s19.main .pil19.tumbuh { animation: letup19 .7s cubic-bezier(.2, 1.5, .35, 1) 3.2s both, denyut19 2.6s ease-in-out 4.4s infinite; }
+  @keyframes denyut19 { 0%, 100% { box-shadow: 0 6px 14px rgba(20, 50, 110, .25), 0 0 0 0 rgba(237, 28, 46, .45); }
+    50% { box-shadow: 0 6px 14px rgba(20, 50, 110, .25), 0 0 0 14px rgba(237, 28, 46, 0); } }
+
+  /* Dua pita penutup */
+  .pita19 { position: absolute; display: flex; align-items: center; white-space: nowrap; }
+  .pita19.lime { left: 91px; top: 780px; width: 1485px; height: 70px; border-radius: 35px; background: linear-gradient(90deg, #e5f6b5, #eefac9 50%, #e8f8bf);
+    box-shadow: 0 4px 10px rgba(120, 160, 20, .12); font: italic 800 25.2px/1 Poppins, sans-serif; color: #071f5c; letter-spacing: -.01em; }
+  .pita19.biru { left: 68px; top: 863px; width: 1527px; height: 57px; border-radius: 29px; background: linear-gradient(90deg, #102b66, #0c2760 50%, #0f2a63);
+    box-shadow: 0 6px 16px rgba(5, 20, 60, .3); font: italic 600 25.8px/1 Poppins, sans-serif; color: #fff; }
+  .pita19 .pisah { width: 2px; height: 38px; background: currentColor; opacity: .75; border-radius: 1px; flex: none; }
+  .pita19.lime svg { position: absolute; left: 50px; top: 2px; width: 72px; height: 66px; overflow: visible; }
+  .pita19.lime .pisah { position: absolute; left: 149px; top: 16px; }
+  .pita19.lime span { position: absolute; left: 172px; }
+  .pita19.biru svg { position: absolute; left: 306px; top: 8px; width: 42px; height: 40px; }
+  .pita19.biru .pisah { position: absolute; left: 376px; top: 10px; }
+  .pita19.biru span { position: absolute; left: 407px; }
+  .s19 .pita19, .s19 .pita19 span, .s19 .pita19 .pisah { opacity: 0; }
+  .s19.main .pita19 { animation: sapu19 .75s cubic-bezier(.7, 0, .2, 1) both; animation-delay: var(--d); }
+  @keyframes sapu19 { from { opacity: 1; clip-path: inset(0 100% 0 0 round 35px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 35px); } }
+  .s19.main .pita19 span { animation: geser19 .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d) + .45s); }
+  @keyframes geser19 { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+  .s19.main .pita19 .pisah { animation: muncul19 .3s ease-out both; animation-delay: calc(var(--d) + .4s); }
+  .s19 .anak19 { transform-box: fill-box; transform-origin: 0% 100%; opacity: 0; }
+  .s19.main .anak19 { animation: tancap19 .45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--d) + .65s); }
+  @keyframes tancap19 { from { opacity: 0; transform: translate(34px, -34px); } to { opacity: 1; transform: none; } }
+  .s19 .cincin19 { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .s19.main .cincin19 { animation: riak19 .9s ease-out both; animation-delay: calc(var(--d) + 1.05s); }
+  @keyframes riak19 { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.7); } }
+  .s19 .batang19 { transform-box: fill-box; transform-origin: 50% 100%; scale: 1 0; }
+  .s19.main .batang19 { animation: batang19 .45s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(var(--d) + .5s + var(--i) * .1s); }
+  @keyframes batang19 { from { scale: 1 0; } to { scale: 1 1; } }
+
   /* ---------------------------------------------------------------- Kendali dek */
   #kendali { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; align-items: center; opacity: 0; transition: opacity .35s; z-index: 5; }
   body.gerak #kendali, #kendali:focus-within { opacity: 1; }
@@ -1610,6 +1738,12 @@
     .s16 .kurva16 path { stroke-dashoffset: 0; }
     .s17 *, .s17 *::before, .s17 *::after { animation: none !important; }
     .s17 .judul17 .kt, .s17 .kol17, .s17 .catat17, .s17 .eko17, .s17 .tt17, .s17 .ket17, .s17 .med17, .s17 .alur17 > div, .s17 .alur17 > svg, .s17 .prd17, .s17 .sumber17 { opacity: 1; }
+    .s19 *, .s19 *::before, .s19 *::after { animation: none !important; }
+    .s19 .judul19 .k, .s19 .sub19, .s19 .kartu19, .s19 .kartu19 .ik, .s19 .kartu19 b, .s19 .kartu19 p, .s19 .kartu19 .gr, .s19 .pil19,
+    .s19 .pita19, .s19 .pita19 span, .s19 .pita19 .pisah, .s19 .anak19, .s19 .alur19 { opacity: 1; }
+    .s19 .tri19 i, .s19 .batang19 { scale: 1 1; }
+    .s19 .bingkai19 > img.kelabu { display: none; }
+    .s19 .lapis19 { transform: none; }
   }
 </style>
 </head>
@@ -2439,6 +2573,74 @@
     </div>
   </section>
 
+  <!-- ===================================================== Slide 19: From Fuel Stations to Growth Stations -->
+  <!-- Latar = infografik tim tanpa teks (alat/bersihkan-s19.py). Kartu, label, dan pita ditulis ulang di koordinat gambar asli. -->
+  <section class="slide s19" aria-label="Slide 19: From Fuel Stations to Growth Stations">
+    <div class="lapis19 blk">
+      <div class="bingkai19">
+        <img src="aset/s19-latar.jpg" alt="SPBU Pertamina biasa di kiri; panah hijau menuju Growth Station di kanan dengan Bright Store, Parcel Pickup, Bright Cafe, dan EV Charging">
+        <img class="kelabu" src="aset/s19-latar.jpg" alt="">
+        <i class="panah19" aria-hidden="true"></i>
+        <svg class="alur19" viewBox="0 0 1672 941" aria-hidden="true">
+          <path id="lintas19" fill="none" d="M318 592 C300 430 320 300 398 262 L865 256 L1288 262 C1352 292 1372 400 1366 588 L1362 652 C1352 690 1325 706 1296 706 L410 706 C364 702 330 684 318 652 Z"/>
+          <circle r="7" fill="#CFF21F"><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#lintas19"/></animateMotion></circle>
+          <circle r="6" fill="#2b8cff"><animateMotion dur="11s" begin="-3.7s" repeatCount="indefinite"><mpath href="#lintas19"/></animateMotion></circle>
+          <circle r="6" fill="#ff4a55"><animateMotion dur="11s" begin="-7.4s" repeatCount="indefinite"><mpath href="#lintas19"/></animateMotion></circle>
+        </svg>
+        <i class="sorot19" aria-hidden="true"></i>
+        <div class="pil19 bbm" data-pilih="bbm">Fuel Station</div>
+        <div class="pil19 tumbuh" data-pilih="tumbuh">Growth Station</div>
+        <div class="kartu19" data-pilih="aset" style="left:399px;top:202px;width:386px;--c:#0366e0;--d:1.75s;--gerak:jatuh19 cubic-bezier(.3,0,.4,1)">
+          <img class="ik" src="aset/s19-ikon-aset.png" alt="" style="left:27px;top:18px;width:93px;height:72px">
+          <i class="gr" style="left:138px"></i>
+          <div class="tx" style="left:163px"><b>Assets</b><p>Optimize space &amp;<br>location potential</p></div>
+        </div>
+        <div class="kartu19" data-pilih="mitra" style="left:873px;top:202px;width:410px;--c:#fe011f;--d:1.95s;--gerak:jabat19 ease-out">
+          <img class="ik" src="aset/s19-ikon-mitra.png" alt="" style="left:27px;top:17px;width:97px;height:77px">
+          <i class="gr" style="left:141px"></i>
+          <div class="tx" style="left:165px"><b>Partnerships</b><p>Develop stronger<br>business collaborations</p></div>
+        </div>
+        <div class="kartu19" data-pilih="transaksi" style="left:417px;top:649px;width:385px;--c:#a8d907;--d:2.15s;--gerak:dorong19 cubic-bezier(.2,.8,.3,1)">
+          <img class="ik" src="aset/s19-ikon-transaksi.png" alt="" style="left:31px;top:21px;width:91px;height:68px">
+          <i class="gr" style="left:144px"></i>
+          <div class="tx" style="left:171px"><b>Transactions</b><p>Increase retail &amp;<br>service activity</p></div>
+        </div>
+        <div class="kartu19" data-pilih="perhatian" style="left:867px;top:649px;width:423px;--c:#0265dd;--d:2.35s;--gerak:tumbuhIk19 cubic-bezier(.3,.8,.3,1)">
+          <img class="ik" src="aset/s19-ikon-perhatian.png" alt="" style="left:46px;top:20px;width:81px;height:70px">
+          <i class="gr" style="left:164px"></i>
+          <div class="tx" style="left:191px"><b>Attention</b><p>Unlock new revenue<br>opportunities</p></div>
+        </div>
+        <div class="pita19 lime" style="--d:3.6s">
+          <svg viewBox="0 0 72 66" aria-hidden="true">
+            <circle cx="30" cy="36" r="27" fill="#e8222f"/><circle cx="30" cy="36" r="20.5" fill="#fff"/><circle cx="30" cy="36" r="14" fill="#e8222f"/>
+            <circle cx="30" cy="36" r="7.5" fill="#fff"/><circle cx="30" cy="36" r="3.2" fill="#e8222f"/>
+            <circle class="cincin19" cx="30" cy="36" r="27" fill="none" stroke="#e8222f" stroke-width="3"/>
+            <g class="anak19"><path d="M31 35 L60 6" stroke="#0b2a6b" stroke-width="4.5" stroke-linecap="round"/><path d="M55 3 L66 1 L64 12 L58 11 Z M52 6 L49 16 L58 14" fill="#2c64c8"/></g>
+          </svg>
+          <i class="pisah"></i>
+          <span>Not just a place to refuel, but a platform for growth, partnerships, and sustainable economic value.</span>
+        </div>
+        <div class="pita19 biru" style="--d:4.0s">
+          <svg viewBox="0 0 42 40" aria-hidden="true">
+            <rect class="batang19" style="--i:0" x="2" y="26" width="8" height="12" rx="1.5" fill="#fff"/>
+            <rect class="batang19" style="--i:1" x="15" y="18" width="8" height="20" rx="1.5" fill="#fff"/>
+            <rect class="batang19" style="--i:2" x="28" y="10" width="8" height="28" rx="1.5" fill="#fff"/>
+            <path class="batang19" style="--i:3" d="M3 17 L15 9 L22 13 L35 3 M29 3 H36 V10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <i class="pisah"></i>
+          <span>One Network. Multiple Revenue Streams. Sustainable Growth.</span>
+        </div>
+      </div>
+    </div>
+    <div class="lapis19 dpn">
+      <div class="bingkai19">
+        <div class="tri19" aria-hidden="true"><i style="--i:0;width:52px;background:#026fe7"></i><i style="--i:1;width:56px;background:#026fe7"></i><i style="--i:2;width:76px;background:#f4021c"></i><i style="--i:3;width:77px;background:#a1d704"></i></div>
+        <h2 class="judul19"><span class="k" style="--k:0">FROM</span> <span class="k" style="--k:1">FUEL</span> <span class="k" style="--k:2">STATIONS</span> <span class="k" style="--k:3">TO</span> <span class="merah"><span class="k" style="--k:4.5">GROWTH</span> <span class="k" style="--k:5.5">STATIONS</span></span></h2>
+        <p class="sub19">Transforming Pertamina’s SPBU Network into a Strategic Business Growth Platform.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <div id="kendali">
@@ -3033,6 +3235,26 @@ const JENIS = { '#4DA3FF': 'Kemitraan', '#9BD63A': 'Transaksi', '#F2B544': 'Perh
     s.classList.toggle('memilih', set.size > 0);
     s.dataset.fokus = daftar || '';
     for (const el of s.querySelectorAll('.t17')) el.classList.toggle('nyala', el.dataset.kat.split(' ').some((k) => set.has(k)));
+  };
+  for (const el of s.querySelectorAll('[data-pilih]')) {
+    el.addEventListener('pointerenter', () => pilih(el.dataset.pilih));
+    el.addEventListener('pointerleave', () => pilih(null));
+  }
+  s.saatMasuk = () => pilih(null);
+}
+// Slide 19: menyentuh kartu atau label stasiun menyorot bagiannya di ilustrasi (koordinat gambar asli).
+{
+  const s = document.querySelector('.s19');
+  const SOROT = {
+    bbm: [255, 470, 250, 150], tumbuh: [1120, 470, 560, 190], aset: [740, 500, 220, 120],
+    mitra: [1420, 470, 215, 140], transaksi: [1090, 480, 155, 125], perhatian: [1080, 405, 340, 80],
+  };
+  const pilih = (k) => {
+    s.classList.toggle('memilih', !!k);
+    for (const el of s.querySelectorAll('[data-pilih]')) el.classList.toggle('nyala', el.dataset.pilih === k);
+    if (!k) return;
+    const [x, y, rx, ry] = SOROT[k];
+    Object.entries({ '--sx': x, '--sy': y, '--srx': rx, '--sry': ry }).forEach(([n, v]) => s.style.setProperty(n, v));
   };
   for (const el of s.querySelectorAll('[data-pilih]')) {
     el.addEventListener('pointerenter', () => pilih(el.dataset.pilih));
